@@ -1,0 +1,25 @@
+{
+  "name": "proof-of-humanity",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Web4 — a human-only layer of the internet. Proof of personhood, proof of process, and a pre-AI archive of the human web.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/soflomart/proof-of-humanity",
+  "repository": { "type": "git", "url": "https://github.com/soflomart/proof-of-humanity.git" },
+  "engines": { "node": ">=22.18" },
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "node --test \"packages/*/test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "node scripts/lint.ts",
+    "bench": "node benchmarks/run.ts",
+    "demo": "node scripts/demo.ts",
+    "gateway": "node packages/gateway/src/bin.ts",
+    "poh": "node packages/cli/src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
