@@ -2,6 +2,13 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](https://semver.org).
 
+## [0.3.0] — 2026-12-03
+### Added
+- `@web4/gateway`: Agent Shield, HumanPace limiter, HMAC Human Sessions, `/v1/publish`.
+- `@web4/search`: BM25 HumanSearch with trust prior and era filters.
+### Fixed
+- Vault admission now requires two *distinct* sources before the epoch (single-source backdating).
+
 ## [0.2.0] — 2026-11-25
 ### Added
 - `@web4/sieve` with Human Jury (2/3 supermajority).
