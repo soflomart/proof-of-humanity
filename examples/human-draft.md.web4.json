@@ -1,0 +1,21 @@
+{
+  "payload": {
+    "type": "Web4ProcessManifest",
+    "version": "web4/0.4",
+    "contentHash": "d5d249c3809f81ffe30a422dd3588540ce3f74befd5a23f3184406dd23b63a80",
+    "mediaType": "text/markdown",
+    "author": "did:web4:740ede288e93e18aedc12761dbf6fb5e",
+    "passportDigest": "9270c7bcb1667b9a30e07d7596b66fa0e133b6bacb23bdc15e6d677ce40e50a9",
+    "eventRoot": "206d997e3a8e20d924b7fa5ed9b6b99409a37d0a4034ecc271e7628005a4ffb6",
+    "eventCount": 973,
+    "humanScore": {
+      "score": 0.966,
+      "verdict": "human",
+      "reasons": []
+    },
+    "sealedAt": 1797269847205
+  },
+  "signer": "did:web4:740ede288e93e18aedc12761dbf6fb5e",
+  "publicKey": "NTJsbl7LfW98wzwTDWFnx_MoCc_xH6yZyLGWdX536P4",
+  "signature": "yqJ_k8Y23520cATsiYomVdCSTxc7rUmbwzfC1HhdddUzlU-TXVNhULvUN1ZB9kawvnhqtP2lY-SBC895BbvSAg"
+}
