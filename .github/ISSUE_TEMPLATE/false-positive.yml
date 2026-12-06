@@ -1,0 +1,14 @@
+name: False positive (human flagged as synthetic)
+description: The Sieve or HumanScore treated genuine human work as machine-made
+labels: [false-positive, sieve]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you — false positives are the most important bugs we have. Share only what you are comfortable sharing.
+  - type: textarea
+    id: reasons
+    attributes: { label: Reasons shown by the Sieve }
+    validations: { required: true }
+  - type: textarea
+    id: context
+    attributes: { label: How did you write it?, description: e.g. dictation, assistive keyboard, typed offline then pasted }

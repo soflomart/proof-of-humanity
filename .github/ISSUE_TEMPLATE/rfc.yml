@@ -1,0 +1,15 @@
+name: Protocol proposal
+description: Propose a change to the Web4 protocol (becomes an RFC)
+labels: [rfc]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: Problem }
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes: { label: Proposal }
+    validations: { required: true }
+  - type: textarea
+    id: threats
+    attributes: { label: New attack surface? }
