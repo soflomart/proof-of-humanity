@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noai, noimageai">
+  <title>Web4 · Proof-of-Process live demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <a href="index.html"><img src="logo.svg" alt="Web4" width="200"></a>
+  <h1>Proof-of-Process</h1>
+  <p class="dim">Write anything below. Only <b>timings</b> are recorded — never which keys you press.
+  Then try pasting a paragraph from a chatbot and watch the score.</p>
+
+  <textarea id="ed" placeholder="Start typing like a human…" spellcheck="false"></textarea>
+
+  <div class="px">
+    <div class="timeline" id="tl"></div>
+    <p></p>
+    <div class="meter"><i id="bar" style="width:0"></i></div>
+    <h2 id="verdict">human score —</h2>
+    <div class="grid">
+      <div class="stat"><b id="typed">0</b><span class="dim">typed</span></div>
+      <div class="stat"><b id="pasted">0</b><span class="dim">pasted</span></div>
+      <div class="stat"><b id="rev">0%</b><span class="dim">revisions</span></div>
+      <div class="stat"><b id="cv">0.00</b><span class="dim">rhythm cv</span></div>
+      <div class="stat"><b id="cpm">0</b><span class="dim">chars / min</span></div>
+    </div>
+    <ul class="reasons" id="reasons"></ul>
+    <button class="btn" id="seal">Download events.json</button>
+    <span class="dim">→ <code>poh seal post.md events.json</code></span>
+  </div>
+</main>
+<script defer src="writer.js"></script>
+</body>
+</html>
