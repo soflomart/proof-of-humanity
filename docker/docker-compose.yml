@@ -1,0 +1,10 @@
+services:
+  gateway:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports: ["4040:4040"]
+    volumes: ["vault:/data"]
+    restart: unless-stopped
+volumes:
+  vault: {}
