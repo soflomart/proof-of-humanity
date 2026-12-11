@@ -1,0 +1,19 @@
+name: Rebuild animated assets
+
+on:
+  push:
+    paths: ['scripts/assets/**', 'assets/demo/*.json', 'assets/brand/web4-logo-white.svg']
+
+permissions:
+  contents: read
+
+jobs:
+  svgs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/assets/build_svgs.py
+      - run: git diff --exit-code assets/ || (echo "::error::assets are stale — run scripts/assets/build_svgs.py" && exit 1)
