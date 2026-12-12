@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you reference Web4 / Proof of Humanity in research, please cite it as below."
+title: "Proof of Humanity: Web4, a human-only layer of the internet"
+type: software
+version: 0.4.0
+date-released: 2026-12-12
+license: Apache-2.0
+repository-code: "https://github.com/soflomart/proof-of-humanity"
+keywords: [web4, proof-of-personhood, content-provenance, ai-generated-content, sybil-resistance, web-archive]
+authors:
+  - family-names: "López"
+    given-names: "Sofía"

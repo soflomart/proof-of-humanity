@@ -2,6 +2,15 @@
 
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com), versioning: [SemVer](https://semver.org).
 
+## [0.4.0] — 2026-12-12
+### Added
+- Animated architecture, Sieve, Proof-of-Process and Vault diagrams.
+- `poh shield` command; `/robots.txt` lists 27 AI user-agents.
+- Human Lens browser extension prototype.
+- Benchmarks (`npm run bench`).
+### Changed
+- HumanScore weights recalibrated: paste ratio 0.30, revisions 0.20, rhythm 0.20, pauses 0.15, speed 0.15.
+
 ## [0.3.0] — 2026-12-03
 ### Added
 - `@web4/gateway`: Agent Shield, HumanPace limiter, HMAC Human Sessions, `/v1/publish`.
