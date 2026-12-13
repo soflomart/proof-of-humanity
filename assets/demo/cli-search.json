@@ -1,0 +1,20 @@
+{
+ "title": "poh — humansearch & agent shield",
+ "lines": [
+  "$ poh search old crt monitor green",
+  "",
+  "  HumanSearch \"old crt monitor green\" · 6 verified documents · 0 synthetic",
+  "",
+  "  1. Fixing a 1998 CRT monitor that only shows green  2001",
+  "     http://homepage.example/~tomas/fixing-a-crt.html",
+  "     If your CRT shows everything green, before you open it… check the VGA cable.",
+  "",
+  "$ poh shield \"Mozilla/5.0 (compatible; GPTBot/1.2)\"",
+  "   NO  ai-agent — AI agent \"gptbot\" is not permitted on Web4",
+  "$ poh shield \"Mozilla/5.0 (X11; Linux x86_64) Firefox/133.0\"",
+  "   OK  human-agent",
+  "",
+  "$ curl -A ClaudeBot https://gateway.web4.local/v1/search?q=bread",
+  "  {\"error\": \"E_AGENT_BLOCKED\", \"message\": \"AI agent \\\"claudebot\\\" is not permitted on Web4\"}"
+ ]
+}

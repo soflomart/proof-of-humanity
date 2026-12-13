@@ -1,0 +1,22 @@
+{
+ "title": "poh — proof of process",
+ "lines": [
+  "$ poh score examples/human-draft.events.json",
+  "",
+  "  Proof-of-Process  examples/human-draft.events.json",
+  "  typed    925   pasted 0   deleted 105   rhythm cv 0.54   pauses 1.5%   cpm 344",
+  "  human score ███████████████████████░ 0.966  HUMAN",
+  "",
+  "$ poh score examples/pasted.events.json",
+  "",
+  "  typed      2   pasted 820   deleted 0   rhythm cv 0.00   pauses 0.0%   cpm 1200",
+  "  human score ░░░░░░░░░░░░░░░░░░░░░░░░ 0.000  SYNTHETIC",
+  "  ·· 100% of the text was pasted",
+  "  ·· typing speed 1200 cpm exceeds human range",
+  "",
+  "$ poh seal examples/human-draft.md examples/human-draft.events.json",
+  "   OK  sealed examples/human-draft.md → human-draft.md.web4.json  (score 0.966)",
+  "$ poh verify examples/human-draft.md examples/human-draft.md.web4.json",
+  "   OK  authentic human work by did:web4:740ede288e93e18aedc12761dbf6fb5e"
+ ]
+}
