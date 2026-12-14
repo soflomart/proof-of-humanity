@@ -60,16 +60,33 @@ async function hmac(secret, data) {
   const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return b64u(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
 }
-const secretOf = (env) => env.SESSION_SECRET || 'web4-reference-secret-set-SESSION_SECRET-in-production';
+/**
+ * Session signing secret: SESSION_SECRET if configured; otherwise a random
+ * 256-bit key generated once and kept in the private KV namespace.
+ */
+let cachedSecret = null;
+async function secretOf(env) {
+  if (env.SESSION_SECRET) return env.SESSION_SECRET;
+  if (cachedSecret) return cachedSecret;
+  if (env.POSTS) {
+    let k = await env.POSTS.get('meta:session-secret');
+    if (!k) {
+      k = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('');
+      await env.POSTS.put('meta:session-secret', k);
+    }
+    return (cachedSecret = k);
+  }
+  return 'web4-preview-secret-no-storage-bound';
+}
 
 export async function mintSession(env, sub) {
   const body = b64u(enc.encode(JSON.stringify({ sub, exp: Date.now() + 12 * 3600e3 })));
-  return body + '.' + (await hmac(secretOf(env), body));
+  return body + '.' + (await hmac(await secretOf(env), body));
 }
 export async function verifySession(env, request) {
   const tok = (request.headers.get('authorization') || '').replace(/^Human\s+/i, '');
   const [body, mac] = tok.split('.');
-  if (!body || !mac || (await hmac(secretOf(env), body)) !== mac) return null;
+  if (!body || !mac || (await hmac(await secretOf(env), body)) !== mac) return null;
   try {
     const c = JSON.parse(atob(body.replace(/-/g, '+').replace(/_/g, '/')));
     return c.exp > Date.now() ? c : null;
