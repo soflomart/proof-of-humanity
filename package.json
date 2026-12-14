@@ -19,7 +19,7 @@
     "poh": "node packages/cli/src/index.ts"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "^26.6.12",
     "typescript": "^5.7.2"
   }
 }
