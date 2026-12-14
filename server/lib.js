@@ -94,8 +94,8 @@ async function getJSON(url, init = {}) {
 }
 
 /* ───────────── sources ───────────── */
-const WIKI_LANGS = new Set(['en', 'ru', 'de', 'fr', 'es', 'it', 'pt', 'uk', 'pl', 'ja']);
-const wikiApi = (lang) => `https://${WIKI_LANGS.has(lang) ? lang : 'en'}.wikipedia.org/w/api.php`;
+// English only.
+const wikiApi = () => 'https://en.wikipedia.org/w/api.php';
 
 async function lastRevBefore(lang, title) {
   const u = `${wikiApi(lang)}?action=query&prop=revisions&titles=${encodeURIComponent(title)}&rvlimit=1&rvstart=${EPOCH_ISO}&rvdir=older&rvprop=ids|timestamp|user&format=json&formatversion=2&redirects=1`;
@@ -110,9 +110,9 @@ export async function searchWikipedia(q, lang = 'en', limit = 6) {
   const hits = d.query?.search || [];
   const revs = await Promise.all(hits.map((h) => lastRevBefore(lang, h.title).catch(() => null)));
   return hits.map((h, i) => ({ h, rev: revs[i] })).filter((x) => x.rev).map(({ h, rev }) => ({
-    src: 'wikipedia', lang, id: String(rev.revid), title: h.title,
+    src: 'wikipedia', lang: 'en', id: String(rev.revid), title: h.title,
     snippet: strip(h.snippet), date: rev.timestamp, by: rev.user,
-    origin: `https://${lang}.wikipedia.org/w/index.php?oldid=${rev.revid}`,
+    origin: `https://en.wikipedia.org/w/index.php?oldid=${rev.revid}`,
   }));
 }
 
@@ -176,9 +176,9 @@ export async function readWikipedia(lang, { rev, title }) {
     .replace(/<div[^>]*class="[^"]*(navbox|metadata|mw-empty-elt|reflist-lower-alpha|sistersitebox)[^"]*"[\s\S]*?<\/div>/gi, '')
     .replace(/src="\/\//g, 'src="https://').replace(/srcset="[^"]*"/g, '');
   return {
-    src: 'wikipedia', lang, title: meta.title || d.parse.title, html,
-    proof: [['source', `${lang}.wikipedia.org`], ['revision', String(revid)], ['saved', meta.timestamp], ['last editor', meta.user || '—'], ['epoch check', 'saved before 2022-11-30 ✓']],
-    origin: `https://${lang}.wikipedia.org/w/index.php?oldid=${revid}`,
+    src: 'wikipedia', lang: 'en', title: meta.title || d.parse.title, html,
+    proof: [['source', 'en.wikipedia.org'], ['revision', String(revid)], ['saved', meta.timestamp], ['last editor', meta.user || '—'], ['epoch check', 'saved before 2022-11-30 ✓']],
+    origin: `https://en.wikipedia.org/w/index.php?oldid=${revid}`,
   };
 }
 
@@ -245,7 +245,7 @@ export function sieve(text, events) {
   if (Math.abs(ty + pa - de - text.length) > Math.max(20, text.length * 0.1)) { reasons.push('the edit record does not match the text'); s = Math.min(s, 0.3); }
   const low = text.toLowerCase();
   if (/as an ai( language)? model|as a large language model/.test(low)) return { decision: 'reject', score: 0, reasons: ['the text says it was written by an AI'] };
-  const words = (low.match(/[a-zа-яё']+/g) || []).length || 1;
+  const words = (low.match(/[a-z']+/g) || []).length || 1;
   const slop = SLOP.reduce((a, w) => a + low.split(w).length - 1, 0) / words * 1000;
   const score = Math.round(s * 1000) / 1000;
   if (score < 0.45) return { decision: 'reject', score, reasons };

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Web4</title>
-<meta name="claude:search" content="Web4, a search engine for the human-only internet. A visitor first proves they are a person with a short rhythm-tapping test, then searches an archive of web pages sealed before 2022, reads them with their archival proofs, and can publish their own writing through a proof-of-process filter. Black and white pixel style, like an old terminal or a 1990s web portal.">
+<meta name="claude:search" content="Web4, a search engine for the internet as people wrote it before 30 November 2022. A visitor proves they are a person with a rhythm-tapping test, then searches Wikipedia revisions, Hacker News and Stack Exchange frozen before that date, opens any website as the Internet Archive saw it then, and can publish writing that passes a proof-of-process filter. Black and white pixel style, like an old terminal or a 1990s portal.">
 <meta name="robots" content="noai, noimageai, noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Silkscreen&display=swap" rel="stylesheet">
@@ -74,17 +74,19 @@ nav button[aria-current=true]{color:#fff;text-decoration:underline;text-underlin
 #who{margin-left:auto;font-size:13px;border:2px solid #fff;padding:3px 8px;white-space:nowrap}
 #app:not(.hide){display:flex;flex-direction:column;min-height:100vh}
 main{padding:0 0 80px;flex:1}
-@media(max-width:600px){#app header .wrap{gap:6px 10px;padding-block:6px}nav button{padding:10px 7px}#who{margin-left:0;font-size:12px}}
 footer{border-top:3px solid #fff;padding:22px 0;font-size:13px}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+#offline{background:#fff;color:#000;font-size:13px;padding:6px 0;text-align:center}
+@media(max-width:600px){#app header .wrap{gap:6px 10px;padding-block:6px}nav button{padding:10px 7px}#who{margin-left:0;font-size:12px}}
 </style>
 <div id="app" class="hide">
+<div id="offline" class="hide">offline preview with a small sample archive · the live search runs at <a href="https://web4-humanity.pages.dev" style="color:#000">web4-humanity.pages.dev</a></div>
 <header><div class="wrap">
   <svg viewBox="0 0 870 239" role="img" aria-label="Web4 home" id="home"><path fill="#fff" fill-rule="evenodd" d="M539,107 L537,116 L528,117 L526,127 L517,129 L515,148 L506,151 L505,182 L580,182 L582,172 L592,170 L597,143 L599,141 L607,140 L609,119 L601,116 L600,107Z M543,120 L592,120 L594,122 L593,137 L584,139 L582,157 L579,160 L573,160 L570,169 L519,168 L520,153 L527,152 L529,150 L531,132 L539,131Z M342,124 L343,130 L420,130 L422,127 L422,118 L416,118 L414,116 L413,107 L355,107 L353,109 L352,117 L343,118Z M793,77 L782,76 L781,83 L779,85 L765,86 L763,95 L754,96 L751,106 L742,106 L740,108 L740,116 L737,118 L729,118 L728,126 L726,128 L719,128 L715,138 L702,139 L700,150 L774,151 L776,147 L779,121 L786,120 L788,118Z M776,101 L774,117 L766,120 L764,136 L762,138 L735,138 L733,136 L735,131 L745,130 L747,120 L756,120 L760,109 L768,109 L772,99Z M867,22 L861,20 L861,11 L793,11 L789,21 L778,21 L776,24 L776,29 L773,32 L763,33 L762,40 L760,42 L745,43 L743,52 L741,54 L734,54 L730,64 L719,65 L718,73 L716,75 L704,76 L703,84 L701,86 L693,86 L691,95 L682,97 L679,107 L671,108 L670,117 L665,119 L664,127 L661,128 L660,118 L662,97 L654,96 L655,77 L646,75 L645,65 L637,65 L635,63 L634,54 L561,54 L561,46 L563,44 L568,44 L572,7 L571,3 L516,3 L515,12 L507,14 L505,32 L502,34 L495,34 L492,63 L490,65 L483,66 L481,95 L479,97 L470,96 L470,87 L462,85 L463,76 L455,76 L453,74 L454,66 L446,64 L446,55 L353,55 L352,63 L350,65 L336,65 L335,57 L337,55 L344,54 L347,26 L345,21 L339,20 L339,11 L282,10 L280,20 L274,22 L274,28 L270,33 L269,41 L267,43 L261,43 L259,46 L257,63 L248,65 L247,74 L245,76 L238,77 L235,95 L226,97 L223,115 L221,117 L219,116 L218,112 L212,112 L209,106 L209,57 L211,55 L216,55 L220,32 L220,22 L213,19 L213,11 L152,11 L151,20 L143,23 L142,32 L132,33 L127,63 L112,65 L109,85 L101,86 L100,93 L97,97 L90,97 L89,107 L85,117 L84,112 L86,97 L79,97 L76,95 L77,56 L80,54 L85,22 L78,20 L78,11 L24,11 L23,19 L20,22 L15,22 L12,41 L10,43 L4,43 L2,51 L2,74 L12,77 L11,102 L8,106 L4,106 L2,122 L2,137 L13,139 L11,157 L8,161 L5,192 L7,194 L16,195 L14,224 L20,226 L20,235 L87,236 L89,234 L92,215 L100,214 L103,196 L106,194 L111,194 L112,184 L114,182 L121,181 L124,163 L134,161 L136,150 L144,150 L145,160 L142,190 L152,192 L150,213 L155,213 L157,215 L156,235 L227,236 L229,226 L236,224 L239,206 L248,203 L250,184 L253,182 L259,182 L265,163 L267,161 L271,161 L273,163 L270,191 L272,193 L279,194 L278,204 L287,206 L287,213 L290,215 L290,224 L296,224 L299,226 L298,234 L301,236 L416,235 L417,227 L424,224 L425,215 L433,214 L438,195 L440,196 L439,212 L450,216 L450,234 L453,236 L593,235 L595,226 L609,225 L611,216 L618,213 L618,207 L620,205 L627,205 L628,195 L637,193 L639,183 L644,184 L643,203 L648,206 L740,206 L741,235 L800,236 L802,235 L803,226 L805,224 L810,224 L813,206 L843,206 L847,204 L847,196 L849,194 L854,194 L856,172 L863,171 L866,139 L833,138 L831,136 L832,121 L840,119 L842,90 L844,88 L852,88 L855,51 L857,46 L864,46Z M436,174 L439,172 L447,172 L449,174 L449,179 L447,181 L437,180Z M282,139 L283,147 L278,149 L278,141Z M359,68 L432,68 L434,70 L433,77 L445,78 L446,88 L452,88 L454,90 L454,99 L462,99 L464,101 L461,137 L452,139 L448,159 L329,161 L328,170 L334,173 L333,181 L335,183 L430,183 L431,190 L428,192 L422,192 L419,210 L417,212 L411,212 L410,218 L407,222 L313,222 L311,220 L312,213 L304,212 L302,210 L303,202 L294,200 L294,190 L288,190 L286,188 L287,182 L285,180 L288,153 L290,151 L295,151 L298,148 L300,121 L302,119 L309,119 L312,101 L314,99 L321,99 L326,88 L335,88 L339,78 L355,78Z M329,67 L333,69 L330,75 L326,73Z M852,25 L851,42 L849,44 L842,45 L840,74 L838,76 L832,76 L831,85 L829,87 L826,116 L818,119 L816,150 L818,151 L851,152 L850,167 L848,169 L841,170 L840,190 L838,192 L800,192 L798,214 L795,222 L756,222 L754,220 L757,192 L659,192 L657,189 L658,182 L648,180 L650,153 L652,151 L664,150 L666,143 L669,141 L670,133 L680,129 L681,121 L689,120 L691,117 L691,112 L695,109 L701,108 L701,102 L703,99 L711,99 L715,88 L723,88 L725,79 L739,77 L740,68 L751,66 L754,56 L765,55 L766,48 L768,46 L782,45 L784,35 L795,34 L796,25 L799,23 L845,23Z M333,26 L331,44 L323,46 L321,63 L319,65 L312,65 L311,74 L309,76 L302,77 L299,95 L289,98 L287,116 L284,118 L277,118 L272,136 L263,138 L260,155 L258,157 L251,158 L250,166 L244,171 L243,179 L241,181 L236,181 L233,200 L231,202 L224,203 L223,216 L220,222 L171,222 L169,220 L170,212 L164,211 L166,191 L164,186 L165,183 L158,182 L156,180 L159,159 L159,149 L154,147 L158,111 L156,107 L145,108 L142,126 L140,128 L133,129 L129,147 L121,149 L119,158 L110,161 L107,179 L99,181 L98,190 L96,192 L89,192 L86,211 L78,213 L76,222 L29,222 L27,220 L30,192 L21,192 L19,187 L26,145 L26,136 L24,134 L26,130 L16,128 L17,110 L24,106 L26,74 L19,74 L16,72 L16,51 L18,46 L24,46 L26,44 L28,27 L30,24 L70,25 L67,53 L63,56 L62,105 L69,106 L71,108 L68,149 L70,150 L80,149 L82,140 L90,137 L93,121 L101,119 L103,110 L111,107 L114,90 L116,88 L121,88 L124,78 L131,77 L134,66 L142,65 L144,46 L148,43 L148,37 L150,35 L157,34 L158,25 L160,23 L202,23 L206,25 L203,52 L195,55 L195,116 L205,119 L203,142 L204,150 L215,150 L217,139 L225,137 L228,121 L230,119 L237,118 L240,100 L249,98 L250,88 L252,86 L256,86 L260,81 L262,68 L264,66 L271,66 L274,47 L276,45 L283,45 L284,36 L288,33 L288,26 L291,23 L330,23Z M523,16 L557,17 L555,39 L552,43 L547,44 L547,68 L621,68 L623,70 L622,75 L624,78 L634,78 L640,80 L640,98 L645,98 L647,100 L648,111 L645,137 L637,139 L634,169 L625,171 L623,189 L621,191 L613,192 L612,201 L604,202 L601,212 L589,212 L588,220 L586,222 L465,222 L464,213 L454,211 L454,184 L463,181 L465,153 L467,151 L474,150 L475,132 L477,130 L484,129 L486,100 L493,99 L495,97 L497,68 L504,67 L506,65 L508,45 L516,43 L520,20Z"/></svg>
   <nav aria-label="Sections">
     <button data-v="search">search</button>
+    <button data-v="old">old web</button>
     <button data-v="write">write</button>
-    <button data-v="vault">vault</button>
     <button data-v="about">about</button>
   </nav>
   <span id="who" title="Your pseudonym on this gateway. It is different on every Web4 site."></span>
@@ -94,74 +96,106 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 <!-- search -->
 <style>
-#v-search .hero{padding:12vh 0 28px;text-align:center}
-#v-search .hero.top{padding:36px 0 10px}
-#v-search .hero svg{width:min(340px,70vw);height:auto;transition:width .2s steps(4)}
-#v-search .hero.top svg{width:0;height:0}
-form.q{display:flex;border:4px solid #fff;box-shadow:0 0 0 5px #000,0 0 0 8px #fff;margin:26px 0 18px;background:#000}
+#v-search .hero{padding:11vh 0 20px;text-align:center}
+#v-search .hero.top{padding:30px 0 0}
+#v-search .hero svg{width:min(340px,70vw);height:auto}
+#v-search .hero.top svg{display:none}
+#v-search .hero p{margin:14px 0 0}
+#v-search .hero.top p{display:none}
+form.q{display:flex;border:4px solid #fff;box-shadow:0 0 0 5px #000,0 0 0 8px #fff;margin:22px 0 16px;background:#000}
 form.q input{flex:1;background:transparent;border:0;padding:16px 18px;font-size:18px;outline:none}
 form.q button{background:#fff;color:#000;border:0;padding:0 22px;font-weight:700;cursor:pointer;min-width:96px}
-.eras{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:14px}
-.eras label{border:2px solid var(--mute);padding:6px 12px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
-.eras input{position:absolute;opacity:0}
-.eras input:checked+span{color:#000}
-.eras label:has(input:checked){background:#fff;border-color:#fff;color:#000}
-.eras label:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
-#stats{font-size:13px;margin-top:22px;text-align:center}
-#try{font-size:14px;text-align:center;margin-top:10px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:14px}
+.chips label{border:2px solid var(--mute);padding:6px 12px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
+.chips input{position:absolute;opacity:0}
+.chips label:has(input:checked){background:#fff;border-color:#fff;color:#000}
+.chips label:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
+#try{font-size:14px;text-align:center;margin-top:14px}
 #try button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:6px 4px;min-height:36px}
 #meta{font-size:13px;margin:18px 0 6px;border-bottom:2px solid var(--mute);padding-bottom:10px}
 .hit{padding:18px 0;border-bottom:1px dashed var(--mute)}
-.hit h3{margin:0;font-size:18px}
+.hit h3{margin:0;font-size:18px;line-height:1.35}
 .hit h3 button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .hit h3 button:focus-visible{outline:3px solid #fff}
-.hit .u{font-size:13px;color:var(--dim);overflow-wrap:anywhere}
-.hit p{margin:6px 0 8px}
+.hit p{margin:6px 0 8px;overflow-wrap:anywhere}
 .tags{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
 .tags span{border:2px solid #fff;padding:1px 7px}
 .tags span.s{background:#fff;color:#000}
 mark{background:#fff;color:#000;padding:0 2px}
 .empty{border:3px dashed #fff;padding:26px;margin-top:22px;text-align:center}
+.loading{padding:30px 0;text-align:center}
+.loading i{display:inline-block;width:12px;height:12px;background:#fff;margin:0 4px;animation:blip 1s steps(2) infinite}
+.loading i:nth-child(2){animation-delay:.33s}.loading i:nth-child(3){animation-delay:.66s}
+@keyframes blip{50%{opacity:.1}}
 </style>
 <section id="v-search" class="wrap">
   <div class="hero" id="hero">
     <svg viewBox="0 0 870 239" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M539,107 L537,116 L528,117 L526,127 L517,129 L515,148 L506,151 L505,182 L580,182 L582,172 L592,170 L597,143 L599,141 L607,140 L609,119 L601,116 L600,107Z M543,120 L592,120 L594,122 L593,137 L584,139 L582,157 L579,160 L573,160 L570,169 L519,168 L520,153 L527,152 L529,150 L531,132 L539,131Z M342,124 L343,130 L420,130 L422,127 L422,118 L416,118 L414,116 L413,107 L355,107 L353,109 L352,117 L343,118Z M793,77 L782,76 L781,83 L779,85 L765,86 L763,95 L754,96 L751,106 L742,106 L740,108 L740,116 L737,118 L729,118 L728,126 L726,128 L719,128 L715,138 L702,139 L700,150 L774,151 L776,147 L779,121 L786,120 L788,118Z M776,101 L774,117 L766,120 L764,136 L762,138 L735,138 L733,136 L735,131 L745,130 L747,120 L756,120 L760,109 L768,109 L772,99Z M867,22 L861,20 L861,11 L793,11 L789,21 L778,21 L776,24 L776,29 L773,32 L763,33 L762,40 L760,42 L745,43 L743,52 L741,54 L734,54 L730,64 L719,65 L718,73 L716,75 L704,76 L703,84 L701,86 L693,86 L691,95 L682,97 L679,107 L671,108 L670,117 L665,119 L664,127 L661,128 L660,118 L662,97 L654,96 L655,77 L646,75 L645,65 L637,65 L635,63 L634,54 L561,54 L561,46 L563,44 L568,44 L572,7 L571,3 L516,3 L515,12 L507,14 L505,32 L502,34 L495,34 L492,63 L490,65 L483,66 L481,95 L479,97 L470,96 L470,87 L462,85 L463,76 L455,76 L453,74 L454,66 L446,64 L446,55 L353,55 L352,63 L350,65 L336,65 L335,57 L337,55 L344,54 L347,26 L345,21 L339,20 L339,11 L282,10 L280,20 L274,22 L274,28 L270,33 L269,41 L267,43 L261,43 L259,46 L257,63 L248,65 L247,74 L245,76 L238,77 L235,95 L226,97 L223,115 L221,117 L219,116 L218,112 L212,112 L209,106 L209,57 L211,55 L216,55 L220,32 L220,22 L213,19 L213,11 L152,11 L151,20 L143,23 L142,32 L132,33 L127,63 L112,65 L109,85 L101,86 L100,93 L97,97 L90,97 L89,107 L85,117 L84,112 L86,97 L79,97 L76,95 L77,56 L80,54 L85,22 L78,20 L78,11 L24,11 L23,19 L20,22 L15,22 L12,41 L10,43 L4,43 L2,51 L2,74 L12,77 L11,102 L8,106 L4,106 L2,122 L2,137 L13,139 L11,157 L8,161 L5,192 L7,194 L16,195 L14,224 L20,226 L20,235 L87,236 L89,234 L92,215 L100,214 L103,196 L106,194 L111,194 L112,184 L114,182 L121,181 L124,163 L134,161 L136,150 L144,150 L145,160 L142,190 L152,192 L150,213 L155,213 L157,215 L156,235 L227,236 L229,226 L236,224 L239,206 L248,203 L250,184 L253,182 L259,182 L265,163 L267,161 L271,161 L273,163 L270,191 L272,193 L279,194 L278,204 L287,206 L287,213 L290,215 L290,224 L296,224 L299,226 L298,234 L301,236 L416,235 L417,227 L424,224 L425,215 L433,214 L438,195 L440,196 L439,212 L450,216 L450,234 L453,236 L593,235 L595,226 L609,225 L611,216 L618,213 L618,207 L620,205 L627,205 L628,195 L637,193 L639,183 L644,184 L643,203 L648,206 L740,206 L741,235 L800,236 L802,235 L803,226 L805,224 L810,224 L813,206 L843,206 L847,204 L847,196 L849,194 L854,194 L856,172 L863,171 L866,139 L833,138 L831,136 L832,121 L840,119 L842,90 L844,88 L852,88 L855,51 L857,46 L864,46Z M436,174 L439,172 L447,172 L449,174 L449,179 L447,181 L437,180Z M282,139 L283,147 L278,149 L278,141Z M359,68 L432,68 L434,70 L433,77 L445,78 L446,88 L452,88 L454,90 L454,99 L462,99 L464,101 L461,137 L452,139 L448,159 L329,161 L328,170 L334,173 L333,181 L335,183 L430,183 L431,190 L428,192 L422,192 L419,210 L417,212 L411,212 L410,218 L407,222 L313,222 L311,220 L312,213 L304,212 L302,210 L303,202 L294,200 L294,190 L288,190 L286,188 L287,182 L285,180 L288,153 L290,151 L295,151 L298,148 L300,121 L302,119 L309,119 L312,101 L314,99 L321,99 L326,88 L335,88 L339,78 L355,78Z M329,67 L333,69 L330,75 L326,73Z M852,25 L851,42 L849,44 L842,45 L840,74 L838,76 L832,76 L831,85 L829,87 L826,116 L818,119 L816,150 L818,151 L851,152 L850,167 L848,169 L841,170 L840,190 L838,192 L800,192 L798,214 L795,222 L756,222 L754,220 L757,192 L659,192 L657,189 L658,182 L648,180 L650,153 L652,151 L664,150 L666,143 L669,141 L670,133 L680,129 L681,121 L689,120 L691,117 L691,112 L695,109 L701,108 L701,102 L703,99 L711,99 L715,88 L723,88 L725,79 L739,77 L740,68 L751,66 L754,56 L765,55 L766,48 L768,46 L782,45 L784,35 L795,34 L796,25 L799,23 L845,23Z M333,26 L331,44 L323,46 L321,63 L319,65 L312,65 L311,74 L309,76 L302,77 L299,95 L289,98 L287,116 L284,118 L277,118 L272,136 L263,138 L260,155 L258,157 L251,158 L250,166 L244,171 L243,179 L241,181 L236,181 L233,200 L231,202 L224,203 L223,216 L220,222 L171,222 L169,220 L170,212 L164,211 L166,191 L164,186 L165,183 L158,182 L156,180 L159,159 L159,149 L154,147 L158,111 L156,107 L145,108 L142,126 L140,128 L133,129 L129,147 L121,149 L119,158 L110,161 L107,179 L99,181 L98,190 L96,192 L89,192 L86,211 L78,213 L76,222 L29,222 L27,220 L30,192 L21,192 L19,187 L26,145 L26,136 L24,134 L26,130 L16,128 L17,110 L24,106 L26,74 L19,74 L16,72 L16,51 L18,46 L24,46 L26,44 L28,27 L30,24 L70,25 L67,53 L63,56 L62,105 L69,106 L71,108 L68,149 L70,150 L80,149 L82,140 L90,137 L93,121 L101,119 L103,110 L111,107 L114,90 L116,88 L121,88 L124,78 L131,77 L134,66 L142,65 L144,46 L148,43 L148,37 L150,35 L157,34 L158,25 L160,23 L202,23 L206,25 L203,52 L195,55 L195,116 L205,119 L203,142 L204,150 L215,150 L217,139 L225,137 L228,121 L230,119 L237,118 L240,100 L249,98 L250,88 L252,86 L256,86 L260,81 L262,68 L264,66 L271,66 L274,47 L276,45 L283,45 L284,36 L288,33 L288,26 L291,23 L330,23Z M523,16 L557,17 L555,39 L552,43 L547,44 L547,68 L621,68 L623,70 L622,75 L624,78 L634,78 L640,80 L640,98 L645,98 L647,100 L648,111 L645,137 L637,139 L634,169 L625,171 L623,189 L621,191 L613,192 L612,201 L604,202 L601,212 L589,212 L588,220 L586,222 L465,222 L464,213 L454,211 L454,184 L463,181 L465,153 L467,151 L474,150 L475,132 L477,130 L484,129 L486,100 L493,99 L495,97 L497,68 L504,67 L506,65 L508,45 L516,43 L520,20Z"/></svg>
+    <p class="dim">The internet as people wrote it, frozen at 30 November 2022.</p>
   </div>
   <form class="q" id="qf" role="search">
     <input id="q" type="search" autocomplete="off" placeholder="search what people wrote" aria-label="Search">
     <button type="submit">search</button>
   </form>
-  <div class="eras" role="radiogroup" aria-label="Era">
-    <label><input type="radio" name="era" value="all" checked><span>all human</span></label>
-    <label><input type="radio" name="era" value="pre-synthetic"><span>before 2022-11-30</span></label>
-    <label><input type="radio" name="era" value="human-verified"><span>written here</span></label>
+  <div class="chips" role="radiogroup" aria-label="Source">
+    <label><input type="radio" name="src" value="all" checked><span>everything</span></label>
+    <label><input type="radio" name="src" value="wikipedia"><span>wikipedia</span></label>
+    <label><input type="radio" name="src" value="hackernews"><span>hacker news</span></label>
+    <label><input type="radio" name="src" value="stackexchange"><span>stack exchange</span></label>
   </div>
-  <p id="stats" class="dim"></p>
   <p id="try" class="dim"></p>
   <div id="results" aria-live="polite"></div>
 </section>
 
 <!-- reader -->
 <style>
-#v-read{padding-top:30px}
-#v-read .back{background:none;border:0;cursor:pointer;padding:8px 0;min-height:44px;color:var(--dim)}
+#v-read{padding-top:24px}
+.back{background:none;border:0;cursor:pointer;padding:8px 0;min-height:44px;color:var(--dim)}
 .page{border:4px solid #fff;box-shadow:0 0 0 5px #000,0 0 0 8px #fff;margin:14px 0 30px}
-.page .bar{background:#fff;color:#000;padding:8px 14px;font-size:13px;display:flex;gap:10px;flex-wrap:wrap;overflow-wrap:anywhere}
-.page article{padding:26px clamp(16px,4vw,40px);font-family:'Times New Roman',Times,serif;font-size:19px;line-height:1.55;background:#fff;color:#000;border-top:3px solid #000}
-.page article h2{font-size:28px;margin:0 0 14px;line-height:1.15}
-.page article p{max-width:64ch}
-.proof h3{font-size:15px;margin:22px 0 8px}
-.proof dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px;font-size:13px;margin:0}
+.page .bar{background:#fff;color:#000;padding:8px 14px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere;border-bottom:3px solid #000}
+.page article{padding:24px clamp(14px,4vw,40px);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.55;background:#fff;color:#000;overflow-x:auto}
+.page article h1{font-size:30px;margin:0 0 14px;line-height:1.15}
+.page article a{color:#00e;}
+.page article img{max-width:100%;height:auto}
+.page article table{border-collapse:collapse;font-size:14px;max-width:100%}
+.page article td,.page article th{border:1px solid #bbb;padding:3px 6px;vertical-align:top}
+.page article .infobox,.page article .thumb,.page article figure[typeof~="mw:File/Thumb"]{float:right;clear:right;margin:0 0 12px 16px;max-width:300px;font-size:13px}
+.page article .mw-references-wrap,.page article .reflist{font-size:13px}
+.page article .hatnote,.page article .shortdescription,.page article .noprint,.page article .mw-editsection{display:none}
+.page article pre,.page article code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:#eee}
+.page article pre{padding:10px;overflow-x:auto}
+.cm{border-left:3px solid #000;padding:2px 0 2px 12px;margin:12px 0}
+.cm .cm{margin-left:4px}
+.cmh{font:12px ui-monospace,Menlo,monospace;color:#555;margin-bottom:4px}
+.proof h3{font-size:15px;margin:10px 0 8px}
+.proof dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 14px;font-size:13px;margin:0 0 12px}
 .proof dd{margin:0;overflow-wrap:anywhere}
-.proof ol{font-size:12px;padding-left:20px;overflow-wrap:anywhere}
-#vstate{font-weight:700}
+@media(max-width:700px){.page article .infobox,.page article .thumb,.page article figure{float:none;margin:0 0 12px;max-width:100%}}
 </style>
 <section id="v-read" class="wrap hide"></section>
 
+<!-- old web -->
+<style>
+#v-old{padding-top:30px}
+#v-old h2,#v-write h2,#v-about h2{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 8px}
+#sugg{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin:4px 0 16px}
+#sugg button{background:none;border:2px solid var(--mute);padding:6px 10px;cursor:pointer;min-height:40px}
+#sugg button:hover{border-color:#fff}
+#frame{border:4px solid #fff;box-shadow:0 0 0 5px #000,0 0 0 8px #fff;margin:14px 0}
+#frame .bar{background:#fff;color:#000;padding:8px 14px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;overflow-wrap:anywhere}
+#frame iframe{width:100%;height:74vh;border:0;background:#fff;display:block}
+</style>
+<section id="v-old" class="wrap hide">
+  <h2 class="px">Old web</h2>
+  <p class="dim">Type any address. You get the last copy the Internet Archive made before 30 November 2022, before generated text and images flooded the web.</p>
+  <form class="q" id="of"><input id="ou" autocomplete="off" placeholder="example.com" aria-label="Website address"><button type="submit">open</button></form>
+  <div id="sugg"></div>
+  <div id="oldout" aria-live="polite"></div>
+</section>
+
 <!-- write -->
 <style>
-#v-write{padding-top:34px}
-#v-write h2,#v-vault h2,#v-about h2{font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 0 8px}
+#v-write{padding-top:30px}
 #v-write input,#v-write textarea{width:100%;background:#000;border:3px solid #fff;padding:14px;font-size:16px;outline:none}
 #v-write input{margin:18px 0 10px;font-weight:700}
 #v-write textarea{min-height:230px;resize:vertical;line-height:1.6}
@@ -179,318 +213,244 @@ mark{background:#fff;color:#000;padding:0 2px}
 </style>
 <section id="v-write" class="wrap hide">
   <h2 class="px">Write</h2>
-  <p class="dim">Type it yourself. Web4 records <b>when</b> you type, delete, pause or paste, never which keys. When you publish, that record is checked and sealed with your text.</p>
+  <p class="dim">The only new things on Web4 are written here, by people. Web4 records <b>when</b> you type, delete, pause or paste, never which keys. The server re-checks that record before anything is published.</p>
   <input id="wt" placeholder="title" maxlength="90" aria-label="Title">
   <textarea id="wb" placeholder="what happened today?" aria-label="Your text"></textarea>
   <div id="tl" aria-hidden="true"></div>
   <div class="meter" aria-hidden="true"><i id="wm"></i></div>
   <div class="row"><b id="ws">human score —</b><span class="dim" id="wf"></span></div>
-  <div class="row"><button class="btn" id="pub">publish to Web4</button><span class="dim">admitted posts become searchable under “written here”</span></div>
+  <div class="row"><button class="btn" id="pub">publish to Web4</button><span class="dim">admitted posts show up in search for everyone</span></div>
   <div id="verdict" aria-live="polite"></div>
-</section>
-
-<!-- vault -->
-<style>
-#v-vault{padding-top:34px}
-.years{margin:24px 0;display:grid;gap:3px}
-.yr{display:grid;grid-template-columns:4.2em minmax(0,1fr) 2.5em;align-items:center;gap:10px;font-size:13px}
-.yr div{height:16px;display:flex;gap:2px}
-.yr div i{flex:0 0 14px;border:2px solid #fff;cursor:pointer}
-.yr div i:hover,.yr div i:focus-visible{background:#fff}
-.cut{border-top:4px solid #fff;margin:10px 0;padding-top:6px;font-size:13px}
-.logbox{border:3px solid #fff;padding:16px;font-size:13px;overflow-wrap:anywhere}
-</style>
-<section id="v-vault" class="wrap hide">
-  <h2 class="px">The Vault</h2>
-  <p class="dim">Pages from the web before generative AI. A page is sealed only if two independent archives saw the same bytes before 30 November 2022. Each square is one page.</p>
-  <div class="years" id="years"></div>
-  <div class="logbox" id="logbox">computing transparency log…</div>
-  <p class="dim" style="font-size:13px">Sample archive: the pages here were written for this demo in the style of the early web.</p>
 </section>
 
 <!-- about -->
 <style>
-#v-about{padding-top:34px}
-.rules{display:grid;gap:0;margin:26px 0;border-top:3px solid #fff}
+#v-about{padding-top:30px}
+.rules{display:grid;margin:26px 0;border-top:3px solid #fff}
 .rules div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px dashed var(--mute)}
 .rules b{font-size:15px}
 </style>
 <section id="v-about" class="wrap hide">
   <h2 class="px">Like the darknet, inverted.</h2>
-  <p>The darknet hides from the law. Web4 hides from machines. It is the internet as it felt when every page had a person behind it.</p>
+  <p>The darknet hides from the law. Web4 hides from machines. It is the internet as it was when every page had a person behind it.</p>
   <div class="rules">
-    <div><b>Readers</b><span>Every visitor proved they are a person. Each site sees a different pseudonym, so nobody can follow you around.</span></div>
-    <div><b>Writers</b><span>Text carries a record of how it was written. Pasted chatbot output is refused. Photos must come from a camera, not a model.</span></div>
-    <div><b>Machines</b><span>AI crawlers, agents and scrapers get a 403. Every response is marked noai.</span></div>
-    <div><b>The past</b><span>The human web before 30 November 2022 is sealed in the Vault and searchable here.</span></div>
-    <div><b>Judges</b><span>Software may flag a post. Only a jury of seven people can reject it.</span></div>
+    <div><b>Cut-off</b><span>Nothing from the open web newer than 30 November 2022, the day generated text became a commodity. Every result is checked against that date on the server.</span></div>
+    <div><b>Sources</b><span>Wikipedia, shown as each article stood before the cut-off · Hacker News threads and comments · Stack Exchange questions and answers · any website through its last Internet Archive copy before the cut-off.</span></div>
+    <div><b>Readers</b><span>Every visitor passes the gate. The API refuses requests without a Human Session. Each site sees a different pseudonym.</span></div>
+    <div><b>Machines</b><span>AI crawlers, agents and scrapers get a 403 at the edge, before any page loads. Every response is marked noai.</span></div>
+    <div><b>New writing</b><span>Only what passes Proof-of-Process. Pasted chatbot output is refused; anything unclear goes to people, not software.</span></div>
   </div>
   <p><a class="btn" href="https://github.com/soflomart/proof-of-humanity">source &amp; protocol on GitHub</a></p>
 </section>
 </main>
 
 <footer><div class="wrap dim">
-  <span>web4/0.4 · humans only · noai</span>
-  <span id="foot"></span>
+  <span>web4/0.4 · humans only · noai · cut-off 2022-11-30</span>
+  <span>sources: Wikipedia · Hacker News · Stack Exchange · Internet Archive</span>
 </div></footer>
 </div>
 
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const cv=xs=>{if(xs.length<2)return 0;const m=xs.reduce((a,b)=>a+b,0)/xs.length;return m?Math.sqrt(xs.reduce((a,b)=>a+(b-m)**2,0)/xs.length)/m:0};
+let S=null, OFFLINE=false;
 
-/* ── corpus: sample pages written for this demo ── */
-const D=(url,title,body,seen,tags)=>({url,title,body,seen,tags,era:'pre-synthetic'});
-const PAGES=[
-D('geocities.example/heartland/7781/sourdough.html','My sourdough starter diary (day 1 - 41)','Day 1. Flour and water in a jar my grandmother used for pickles.\nDay 4: smells like nail polish, which the forum says is normal.\nDay 9: first loaf, dense as a brick, ate it anyway.\nDay 41: it finally rose. I named the starter Gerald.',['2004-06-11','2006-02-02'],['cooking','diary']),
-D('forum.example/t/why-does-my-bike-chain-skip','Why does my bike chain skip in 3rd gear?','Chain skips only on the third cog under load. Replaced the chain last month.\nReply from old_spokes: a new chain on a worn cassette will skip exactly like that. Look at the cassette teeth, they look like shark fins when worn.\nUpdate: it was the cassette. Thank you old_spokes.',['2011-09-30','2013-01-17'],['bikes','forum','repair']),
-D('blog.example/2015/05/learning-the-cello-at-40','Learning the cello at 40','Week six and my bow still squeaks on the A string. My teacher says I grip it like I am trying to strangle it.\nThe neighbours have stopped complaining, which is either acceptance or they moved out.\nSmall win today: eight bars of a Bach minuet without stopping.',['2015-05-03','2016-10-21'],['music','learning']),
-D('wiki.example/Lichen','Lichen: community field notes','A lichen is not one organism but a partnership between a fungus and an alga or cyanobacterium.\nNotes from our walks: crustose lichens on the north side of the churchyard wall grew roughly one millimetre per year when we measured them between 2009 and 2019.',['2019-08-14','2020-03-09'],['nature','science','wiki']),
-D('homepage.example/~tomas/fixing-a-crt.html','Fixing a 1998 CRT monitor that only shows green','If your CRT shows everything green, check the VGA cable before you open the case (careful, a CRT can hold a dangerous charge for days).\nA bent pin 1 or 3 kills red or blue. Mine was pin 3. Straightened it with a sewing needle. Perfect picture.',['2001-12-24','2003-07-07'],['hardware','repair','retro']),
-D('travel.example/journal/hokkaido-winter','Two weeks of winter in Hokkaido, by train','The local train from Asahikawa stopped for twenty minutes because a deer was standing on the tracks, and nobody on the train seemed to mind. Everyone just watched the deer.\nSnow up to the windows in Wakkanai. Grilled scallops at a stall run by a man who had been there since 1979.',['2018-02-26','2021-05-30'],['travel','japan']),
-D('members.example/~gilda/knitting/sock-heel.html','The sock heel that finally made sense to me','I have knitted eleven socks and only now understand the heel flap. You are not knitting a corner, you are knitting a little wall and then folding the corridor around it.\nSlip the first stitch of every row or your gusset will look like a staircase. Ask me how I know.',['2003-10-02','2005-04-18'],['knitting','craft']),
-D('forum.example/t/tomatoes-split-after-rain','Tomatoes split after every rain - help','Every time it rains after a dry week my tomatoes crack around the top.\nReply from allotment_ken: the fruit drinks faster than the skin can stretch. Water deeply twice a week even when it looks fine, and mulch. Also some varieties just do this, Brandywine is a drama queen.',['2009-07-21','2010-08-02'],['gardening','forum']),
-D('dev.example/notes/php-sessions.html','PHP sessions randomly logging people out','Spent two days on this. Users were logged out after a few minutes even though session.gc_maxlifetime was 24 hours.\nCause: another app on the same shared host used the same /tmp session folder with a 20 minute lifetime and its garbage collector deleted our files too.\nFix: session_save_path() to our own folder.',['2007-03-12','2008-11-30'],['programming','php']),
-D('stargazer.example/log/2012-06-06.html','Transit of Venus from a car park','Clouds all morning. At 05:40 a gap opened and there it was, a small black dot biting the edge of the sun through my welding glass.\nA man walking his dog asked what we were looking at. I gave him the glass. He said "huh" and stayed for forty minutes.\nNext one is in 2117.',['2012-06-07','2014-01-15'],['astronomy','diary']),
-D('fish.example/reports/river-test-may.html','River report: the evening rise in May','Nothing all afternoon. At about half eight the mayflies came off in clouds and suddenly every trout in the river was eating.\nLost a big one under the willow and said a word my mother would not like. Caught two small ones, put them back. Best evening of the year.',['2006-05-19','2008-02-11'],['fishing','outdoors']),
-D('parents.example/board/teething-at-3am','It is 3am and the baby is chewing the cat','Second molars coming through. Nothing works except a cold flannel and walking up and down the hallway singing the same song.\nReply from mum_of_four: put a wet flannel in the freezer folded like a lolly. And this too shall pass, I promise, even if it does not feel like it at 3am.',['2010-02-08','2012-09-09'],['parenting','forum']),
-D('walkthrough.example/lostcity/part3.txt','Lost City walkthrough, part 3 (the water level)','Go left at the second statue, not right. The right path looks correct but loops forever, I wasted a whole Sunday.\nPull the lever twice, the first pull only raises the water halfway.\nThe hidden key is behind the waterfall on the bottom floor. You need it for the ending, trust me.',['1999-11-03','2001-06-27'],['games','walkthrough']),
-D('recipes.example/nana/lentil-soup.html','Nana Rosa\'s lentil soup','No measurements, sorry, Nana never used any. Onion, carrot, celery, a lot of olive oil, a bay leaf, brown lentils, water until it looks right.\nThe secret is a spoon of vinegar at the very end. My brother says it is a squeeze of lemon. We do not talk about it.',['2008-01-19','2009-03-03'],['cooking','family']),
-D('sailing.example/logbook/channel-crossing.html','First channel crossing in a 26 foot boat','Left at 4am to catch the tide. Seasick for the first three hours, then suddenly fine and starving.\nShipping lanes at night look like a city moving sideways. We gave a tanker so much room it probably thought we were lost.\nArrived 19 hours later. Slept on the cabin floor in my clothes.',['2013-08-28','2015-10-10'],['sailing','travel']),
-D('forum.example/t/my-car-squeals-when-cold','Car squeals for 10 seconds on cold mornings','2004 hatchback, squeal on cold starts that goes away after a few seconds.\nReply from wrench_wizard: that is the auxiliary belt slipping until it warms up. Check the tension and look for glazing on the ribbed side. A belt is cheap, a seized alternator is not.',['2012-12-03','2014-03-22'],['cars','repair','forum']),
-D('photo.example/darkroom/first-prints.html','My first darkroom prints','Turned the bathroom into a darkroom with black bin bags and tape. Developer smells like old pennies.\nWatching the picture appear in the tray is the closest thing to magic I have seen as an adult.\nThe prints are terrible. Grey, soft, a thumbprint on one. I love them.',['2005-09-12','2007-01-30'],['photography','film']),
-D('bees.example/diary/first-swarm.html','Our first swarm','At lunchtime the noise changed and half the hive poured out and hung on the plum tree like a brown beard.\nMy neighbour, eighty-one, walked over with a cardboard box and a bed sheet and collected them in four minutes without gloves. I am still not over it.',['2016-06-02','2018-04-04'],['bees','garden']),
-D('linux.example/howto/wifi-on-old-laptop.txt','Getting wifi working on an old laptop','Install the firmware package for your card first, nothing else will work without it.\nIf the light stays orange, check the hardware switch on the side. Yes, really. Forty minutes of my life.\nIf it still drops every few minutes, turn off power saving for the card.',['2009-10-14','2011-02-02'],['linux','programming']),
-D('chess.example/club/endgame-notes.html','Club notes: king and pawn endgames','The king is a fighting piece in the endgame. Walk it to the centre.\nOpposition: when kings face each other with one square between, the side that does not have to move usually wins the standoff.\nPractise until you can do it without thinking, then practise more.',['2002-02-20','2004-11-11'],['chess','learning']),
-D('runner.example/blog/first-marathon.html','My first marathon, in honest detail','Mile 1 to 13: this is easy, why do people complain.\nMile 18: my legs are made of wet sand.\nMile 22: a child held out a jelly baby and I nearly cried.\nFinish: 4:41. Could not walk down stairs for three days. Signed up for next year that evening.',['2014-04-15','2016-06-06'],['running','sport']),
-D('birds.example/notes/swifts-return.html','The swifts came back today','Heard them before I saw them, that screaming over the rooftops at dusk.\nThey have flown from Africa and they will not land again until August, they even sleep in the air.\nEvery year I mark the date in pencil on the kitchen door frame.',['2017-05-04','2019-05-20'],['birds','nature']),
-D('woodshop.example/projects/first-dovetail.html','First hand-cut dovetail','Cut it four times. The first three looked like teeth after a fight.\nWhat helped: mark the waste side with an X, saw on the waste side of the line, and chop from both faces so the edge does not blow out.\nIt is not pretty but it holds, and I made it.',['2010-11-07','2012-01-26'],['woodwork','craft']),
-D('forum.example/t/old-radio-hums','Old valve radio hums loudly','Picked up a 1950s radio at a car boot sale. It works but there is a loud hum.\nReply from valve_ted: almost certainly the smoothing capacitors, they dry out after sixty years. Replace them before you leave it on for long, and remember the chassis may be live on these sets.',['2008-05-27','2010-07-14'],['radio','repair','retro']),
-D('poems.example/~ina/kitchen.html','Notes from my kitchen table','My father taught me to peel an orange in one long spiral. He said if it breaks you have to start the day again.\nI still do it. I am thirty-four. It usually breaks.',['2011-03-08','2013-09-19'],['personal','family']),
-];
-const all=()=>[...PAGES,...(store.get('w4-posts')||[])];
-const yearOf=p=>+p.seen[0].slice(0,4);
-
-/* ── search engine: BM25 × trust (port of packages/search) ── */
-const STOP=new Set('a an and are as at be but by for from has have i if in into is it its my of on or so that the their there this to was were will with you your'.split(' '));
-const stem=t=>t.length>5&&t.endsWith('ing')?t.slice(0,-3):t.length>4&&t.endsWith('ies')?t.slice(0,-3)+'y':t.length>4&&t.endsWith('es')?t.slice(0,-2):t.length>3&&t.endsWith('s')&&!t.endsWith('ss')?t.slice(0,-1):t.length>4&&t.endsWith('ed')?t.slice(0,-2):t;
-const tok=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(t=>t.length>1&&!STOP.has(t)).map(stem);
-function search(q,era){
-  const docs=all().filter(d=>era==='all'||d.era===era);
-  const toks=docs.map(d=>tok(d.title+' '+d.title+' '+d.body+' '+d.tags.join(' ')));
-  const avg=toks.reduce((a,t)=>a+t.length,0)/Math.max(1,docs.length);
-  const qt=[...new Set(tok(q))];
-  return docs.map((d,i)=>{
-    let s=0;
-    for(const t of qt){
-      const df=toks.filter(x=>x.includes(t)).length; if(!df) continue;
-      const tf=toks[i].filter(x=>x===t).length; if(!tf) continue;
-      const idf=Math.log(1+(docs.length-df+.5)/(df+.5));
-      s+=idf*(tf*2.2)/(tf+1.2*(.25+.75*toks[i].length/avg));
-    }
-    return {d,s:s*(1+.5*(d.trust??1))};
-  }).filter(h=>h.s>0).sort((a,b)=>b.s-a.s);
-}
-function hl(text,q){
-  const ws=[...new Set(tok(q))]; let out=esc(text);
-  for(const w of ws){ if(w.length<3) continue; out=out.replace(new RegExp('\\b('+w.replace(/[^a-z0-9]/g,'')+'[a-z]*)','gi'),'<mark>$1</mark>'); }
-  return out;
+async function api(path,opts={}){
+  const r=await fetch(path,{...opts,headers:{'content-type':'application/json',...(S?.session?{authorization:'Human '+S.session}:{}),...(opts.headers||{})}});
+  const ct=r.headers.get('content-type')||'';
+  if(!ct.includes('json')) throw new Error('offline');
+  const d=await r.json(); if(r.status===401&&S){store.set('w4-s',null);location.reload()} return {status:r.status,d};
 }
 
-/* ── gate: liveness by rhythm ── */
+/* ── offline sample (used only when the API is unreachable, e.g. in a preview) ── */
+const SAMPLE=[
+['Fixing a 1998 CRT monitor that only shows green','If your CRT shows everything green, check the VGA cable before you open the case. A bent pin 1 or 3 kills red or blue. Mine was pin 3.','2001-12-24'],
+['Why does my bike chain skip in 3rd gear?','Reply from old_spokes: a new chain on a worn cassette will skip exactly like that. Update: it was the cassette.','2011-09-30'],
+['My sourdough starter diary','Day 1. Flour and water in a jar. Day 41: it finally rose. I named the starter Gerald.','2004-06-11'],
+['Learning the cello at 40','Week six and my bow still squeaks on the A string. Small win today: eight bars of a Bach minuet.','2015-05-03']];
+
+/* ── gate ── */
 const pad=$('#pad'), taps=[], pos=[];
-$('#taps').innerHTML=Array.from({length:8},()=>'<span class="e"></span>').join('');
+const empty=()=>Array.from({length:8},()=>'<span class="e"></span>').join('');
+$('#taps').innerHTML=empty();
 function tap(e){
   if(taps.length>=8) return;
   taps.push(performance.now());
-  if(e&&e.clientX!==undefined&&e.clientX!==0){const r=pad.getBoundingClientRect();pos.push(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2));}
+  if(e&&e.clientX){const r=pad.getBoundingClientRect();pos.push(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2))}
   pad.classList.add('hit'); setTimeout(()=>pad.classList.remove('hit'),90);
   const iv=taps.slice(1).map((t,i)=>t-taps[i]);
-  $('#taps').innerHTML=Array.from({length:8},(_,i)=>i<taps.length?`<span style="height:${i? Math.max(8,Math.min(70,iv[i-1]/12)):8}px"></span>`:'<span class="e"></span>').join('');
+  $('#taps').innerHTML=Array.from({length:8},(_,i)=>i<taps.length?`<span style="height:${i?Math.max(8,Math.min(70,iv[i-1]/12)):8}px"></span>`:'<span class="e"></span>').join('');
   $('#gmsg').textContent=`${taps.length} / 8`;
-  if(taps.length===8) judge(iv);
+  if(taps.length===8) judge(iv.map(Math.round));
 }
-function cv(xs){const m=xs.reduce((a,b)=>a+b,0)/xs.length;return m?Math.sqrt(xs.reduce((a,b)=>a+(b-m)**2,0)/xs.length)/m:0}
 async function judge(iv){
-  const mean=iv.reduce((a,b)=>a+b,0)/iv.length, c=cv(iv);
-  let s=0; if(mean>=60&&mean<=1600)s+=.4; if(c>=.03&&c<=1.2)s+=.4;
-  if(pos.length>3){ if(cv(pos)>.1)s+=.2 } else s+=.2;
-  const ok=s>=.8;
-  $('#gmsg').innerHTML=ok
-    ? `rhythm variance ${c.toFixed(2)} · that's a human hand.<br>issuing your pseudonym…`
-    : `rhythm variance ${c.toFixed(2)} · ${c<.03?'too perfect: that looks like a script':'too erratic or too fast'}.<br><button class="btn ghost" id="again">try again</button>`;
-  if(!ok){ $('#again').onclick=()=>{taps.length=0;pos.length=0;$('#taps').innerHTML=Array.from({length:8},()=>'<span class="e"></span>').join('');$('#gmsg').textContent='0 / 8';pad.focus()}; return; }
-  const secret=crypto.getRandomValues(new Uint32Array(4)).join('-');
-  const nul=(await sha('web4-nullifier\0'+secret+'\0web4.search')).slice(0,10);
-  const sess={nul,at:Date.now()}; store.set('w4-session',sess);
-  setTimeout(()=>enter(sess),900);
+  const c=cv(iv);
+  $('#gmsg').textContent=`rhythm variance ${c.toFixed(2)} · checking…`;
+  let res;
+  try{ res=await api('/api/session',{method:'POST',body:JSON.stringify({intervals:iv,jitter:pos.map(Math.round)})}) }
+  catch{ OFFLINE=true; const ok=c>=.03&&c<=1.2; res=ok?{status:201,d:{session:null,pseudonym:'h:'+(await sha(String(Math.random()))).slice(0,10)}}:{status:403,d:{message:c<.03?'too perfect: that looks like a script':'too erratic or too fast'}} }
+  if(res.status!==201){
+    $('#gmsg').innerHTML=`rhythm variance ${c.toFixed(2)} · ${esc(res.d.message||'not human enough')}.<br><button class="btn ghost" id="again">try again</button>`;
+    $('#again').onclick=()=>{taps.length=0;pos.length=0;$('#taps').innerHTML=empty();$('#gmsg').textContent='0 / 8';pad.focus()};
+    return;
+  }
+  $('#gmsg').innerHTML=`rhythm variance ${c.toFixed(2)} · that's a human hand.<br>your pseudonym: ${esc(res.d.pseudonym)}`;
+  S={session:res.d.session,who:res.d.pseudonym,at:Date.now(),offline:OFFLINE};
+  if(!OFFLINE) store.set('w4-s',S);
+  setTimeout(enter,900);
 }
 pad.addEventListener('pointerdown',tap);
 pad.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tap()}});
 document.addEventListener('keydown',e=>{if(e.key===' '&&!$('#gate').classList.contains('hide')&&document.activeElement!==pad){e.preventDefault();tap()}});
 
-/* ── app shell ── */
-function enter(s){
+/* ── shell ── */
+function enter(){
   $('#gate').classList.add('hide'); $('#app').classList.remove('hide');
-  $('#who').textContent='human · h:'+s.nul;
-  show('search'); stats(); setTimeout(()=>$('#q').focus(),50);
+  $('#offline').classList.toggle('hide',!S.offline);
+  $('#who').textContent='human · '+S.who;
+  $('#try').innerHTML='try: '+['bike chain skips','sourdough starter','lichen','first website','chatgpt'].map(t=>`<button data-t="${t}">${t}</button>`).join(' ');
+  $$('#try button').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.t;run()});
+  $('#sugg').innerHTML='try: '+['info.cern.ch','spacejam.com','geocities.com/Area51','zombo.com','old.reddit.com','news.ycombinator.com'].map(u=>`<button data-u="${u}">${u}</button>`).join('');
+  $$('#sugg button').forEach(b=>b.onclick=()=>{$('#ou').value=b.dataset.u;openOld(b.dataset.u)});
+  show('search'); setTimeout(()=>$('#q').focus(),50);
 }
 function show(v){
-  for(const id of ['search','read','write','vault','about']) $('#v-'+id).classList.toggle('hide',id!==v);
+  for(const id of ['search','read','old','write','about']) $('#v-'+id).classList.toggle('hide',id!==v);
   $$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v||(v==='read'&&b.dataset.v==='search')));
-  if(v==='vault') vault();
   window.scrollTo(0,0);
 }
 $$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 $('#home').onclick=()=>{$('#q').value='';$('#results').innerHTML='';$('#hero').classList.remove('top');show('search')};
-function stats(){
-  const a=all(), pre=a.filter(d=>d.era==='pre-synthetic').length;
-  $('#stats').textContent=`${a.length} pages · ${pre} sealed before the synthetic era · ${a.length-pre} written here · 0 synthetic`;
-  $('#foot').textContent=`${a.length} documents · 0 synthetic`;
-  $('#try').innerHTML='try: '+['bike chain skips','sourdough','crt green','swifts','3am baby','chatgpt'].map(t=>`<button data-t="${t}">${t}</button>`).join(' ');
-  $$('#try button').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.t;run()});
-}
 
-/* ── search view ── */
-function run(){
-  const q=$('#q').value.trim(), era=$('input[name=era]:checked').value;
-  if(!q){$('#results').innerHTML='';$('#hero').classList.remove('top');return}
+/* ── search ── */
+const SRC={wikipedia:'wikipedia',hackernews:'hacker news',stackexchange:'stack exchange',here:'written here'};
+const hl=(text,q)=>{let out=esc(text);for(const w of new Set(q.toLowerCase().split(/\s+/).filter(w=>w.length>2))) out=out.replace(new RegExp('('+w.replace(/[^\p{L}\p{N}]/gu,'')+'[\\p{L}]*)','giu'),'<mark>$1</mark>');return out};
+let last=[];
+async function run(){
+  const q=$('#q').value.trim(); if(!q){$('#results').innerHTML='';$('#hero').classList.remove('top');return}
   $('#hero').classList.add('top');
-  const t=performance.now(), hits=search(q,era), ms=(performance.now()-t).toFixed(1);
-  const synthetic=/\b(chatgpt|gpt|llm|midjourney|prompt|ai generated|generative|copilot|sora|claude)\b/i.test(q);
-  let html=`<p id="meta" class="dim">${hits.length} result${hits.length===1?'':'s'} from people · ${ms} ms · ranked by relevance and provenance, the same for everyone</p>`;
-  html+=hits.map(({d})=>{
-    const idx=all().indexOf(d);
-    const first=d.body.split('\n')[0];
-    return `<div class="hit"><h3><button data-i="${idx}">${hl(d.title,q)}</button></h3>
-      <div class="u">${esc(d.url)}</div>
-      <p>${hl(first.length>220?first.slice(0,220)+'…':first,q)}</p>
-      <div class="tags"><span class="s">${d.era==='pre-synthetic'?'sealed '+yearOf(d):'written here · score '+d.score}</span><span>${d.era==='pre-synthetic'?'2 witnesses':'proof-of-process'}</span>${d.tags.slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`}).join('');
-  if(!hits.length) html+=synthetic
-    ? `<div class="empty"><b>Nothing here.</b><p class="dim">That word belongs to the synthetic era. Nobody in the Vault wrote about it, and no machine is allowed to.</p></div>`
-    : `<div class="empty"><b>No person has written about this yet.</b><p class="dim">Maybe you should.</p><button class="btn" id="go-write">write about it</button></div>`;
+  const src=$('input[name=src]:checked').value, lang='en';
+  $('#results').innerHTML='<div class="loading"><i></i><i></i><i></i></div>';
+  const t=performance.now(); let results=[], here=[], meta='';
+  if(S.offline){
+    results=SAMPLE.filter(([a,b])=>(a+' '+b).toLowerCase().split(/\W+/).some(w=>q.toLowerCase().split(/\s+/).includes(w))).map(([title,snippet,date])=>({src:'wikipedia',title,snippet,date,sample:1}));
+  } else {
+    const [r,p]=await Promise.all([api(`/api/search?q=${encodeURIComponent(q)}&lang=${lang}&src=${src}`).catch(()=>null), src==='all'?api(`/api/posts?q=${encodeURIComponent(q)}`).catch(()=>null):null]);
+    if(!r||r.status!==200){$('#results').innerHTML='<div class="empty">The archives did not answer. Try again in a moment.</div>';return}
+    results=r.d.results; if(r.d.unavailable?.length) meta=` · unavailable now: ${r.d.unavailable.join(', ')}`;
+    if(p&&p.status===200) here=p.d.results.map(x=>({src:'here',title:x.title,snippet:x.body.slice(0,220),date:x.date,by:'h:'+x.author,post:x}));
+  }
+  last=[...here,...results];
+  const ms=Math.round(performance.now()-t);
+  let html=`<p id="meta" class="dim">${last.length} results written by people before 2022-11-30 · ${ms} ms${meta}</p>`;
+  html+=last.map((h,i)=>`<div class="hit"><h3><button data-i="${i}">${hl(h.title,q)}</button></h3>
+    <p>${hl(h.snippet||'',q)}</p>
+    <div class="tags"><span class="s">${SRC[h.src]} · ${esc((h.date||'').slice(0,10))}</span>${h.by?`<span>${esc(h.by)}</span>`:''}${h.site?`<span>${esc(h.site)}</span>`:''}</div></div>`).join('');
+  if(!last.length){
+    const synthetic=/\b(chatgpt|gpt-?[345]|llm|midjourney|stable diffusion|dall-?e|sora|claude|gemini|copilot|prompt engineering)\b/i.test(q);
+    html+=synthetic?`<div class="empty"><b>Nothing here.</b><p class="dim">That belongs to the synthetic era. Nobody had written about it before 30 November 2022, and no machine may write here.</p></div>`
+      :`<div class="empty"><b>No person wrote about this before the cut-off.</b><p class="dim">Maybe you should.</p><button class="btn" id="go-write">write about it</button></div>`;
+  }
   $('#results').innerHTML=html;
-  $$('#results h3 button').forEach(b=>b.onclick=()=>read(+b.dataset.i,q));
+  $$('#results h3 button').forEach(b=>b.onclick=()=>open(last[+b.dataset.i]));
   const gw=$('#go-write'); if(gw) gw.onclick=()=>{$('#wt').value=q;show('write');$('#wb').focus()};
 }
 $('#qf').addEventListener('submit',e=>{e.preventDefault();run()});
-$$('input[name=era]').forEach(r=>r.onchange=run);
+$$('input[name=src]').forEach(r=>r.onchange=run);
 
-/* ── reader with archival proof ── */
-async function leafHash(x){return sha('\u0000'+x)}
-async function nodeHash(l,r){return sha('\u0001'+l+r)}
-async function merkle(ids,index){
-  let level=await Promise.all(ids.map(leafHash)), i=index, proof=[];
-  while(level.length>1){
-    const sib=i%2?i-1:i+1; if(sib<level.length) proof.push({h:level[sib],side:i%2?'L':'R'});
-    const next=[]; for(let k=0;k<level.length;k+=2) next.push(level[k+1]===undefined?level[k]:await nodeHash(level[k],level[k+1]));
-    level=next; i=Math.floor(i/2);
-  }
-  return {root:level[0],proof};
+/* ── reader ── */
+function open(h){
+  if(h.sample||h.src==='here') return reader({title:h.title,html:(h.post?.body||h.snippet).split('\n').map(p=>`<p>${esc(p)}</p>`).join(''),proof:h.post?[['author',h.by],['process score',String(h.post.score)],['published',h.date.slice(0,10)],['checked','Proof-of-Process on the server ✓']]:[['note','sample page for the offline preview']],origin:null,bar:h.src==='here'?'written on Web4':'sample'});
+  const p=h.src==='wikipedia'?`src=wikipedia&lang=${h.lang}&rev=${h.id}`:h.src==='hackernews'?`src=hackernews&id=${h.id}`:`src=stackexchange&site=${h.site}&id=${h.id}`;
+  load(p,h.focus);
 }
-async function read(i,q){
-  const d=all()[i]; show('read');
-  const paras=d.body.split('\n').map(p=>`<p>${esc(p)}</p>`).join('');
+async function load(params,focus){
+  show('read'); $('#v-read').innerHTML='<div class="loading"><i></i><i></i><i></i></div>';
+  const r=await api('/api/read?'+params).catch(()=>null);
+  if(!r||r.status!==200){$('#v-read').innerHTML=`<button class="back" id="back">← back</button><div class="empty">${esc(r?.d?.message||'Could not load this page.')}</div>`;$('#back').onclick=back;return}
+  reader(r.d,focus);
+}
+function back(){show('search')}
+function reader(d,focus){
+  const lang='en';
   $('#v-read').innerHTML=`<button class="back" id="back">← back to results</button>
-    <div class="page"><div class="bar"><b>${esc(d.url)}</b><span>${d.era==='pre-synthetic'?'archived '+esc(d.seen[0]):'published '+esc(d.seen[0])}</span></div>
-    <article><h2>${esc(d.title)}</h2>${paras}</article></div>
-    <div class="proof"><h3>Why this page is in Web4</h3><dl id="pdl"><dt class="dim">content hash</dt><dd>computing…</dd></dl>
-    <h3>Merkle inclusion proof</h3><ol id="pol" class="dim"></ol><p id="vstate"></p></div>`;
-  $('#back').onclick=()=>{show('search');run()};
-  const ids=await Promise.all(all().map(x=>sha(x.body).then(h=>'h1'+h)));
-  const id=ids[i], {root,proof}=await merkle(ids,i);
-  let h=await leafHash(id); for(const p of proof) h=p.side==='R'?await nodeHash(h,p.h):await nodeHash(p.h,h);
-  const rows=d.era==='pre-synthetic'
-    ? [['content hash',id],['witness 1','internet-archive · '+d.seen[0]],['witness 2','common-crawl · '+d.seen[1]],['epoch','both before 2022-11-30 ✓']]
-    : [['content hash',id],['author','h:'+d.author],['process score',d.score+' · human'],['sealed',d.seen[0]]];
-  $('#pdl').innerHTML=rows.map(([a,b])=>`<dt class="dim">${a}</dt><dd>${esc(b)}</dd>`).join('')+`<dt class="dim">log root</dt><dd>${root}</dd>`;
-  $('#pol').innerHTML=proof.map(p=>`<li>${p.side} ${p.h}</li>`).join('');
-  $('#vstate').textContent=h===root?`✓ verified in your browser: this page is leaf ${i} of ${ids.length} in the transparency log.`:'✕ proof failed';
+    <div class="page"><div class="bar"><b>${esc(d.bar||(d.proof?.[0]?.[1]||''))}</b><span>${esc((d.proof||[]).find(x=>/saved|posted|asked|published/.test(x[0]))?.[1]||'')}</span></div>
+    <article><h1>${esc(d.title)}</h1>${d.html}</article></div>
+    <div class="proof"><h3>Why this page is allowed on Web4</h3><dl>${(d.proof||[]).map(([a,b])=>`<dt class="dim">${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+    ${d.origin?`<p><a href="${esc(d.origin)}" target="_blank" rel="noopener">check it at the source ↗</a></p>`:''}</div>`;
+  $('#back').onclick=back;
+  const art=$('#v-read article');
+  art.addEventListener('click',e=>{
+    const a=e.target.closest('a'); if(!a) return;
+    const href=a.getAttribute('href')||'';
+    if(href.startsWith('#')) return;
+    e.preventDefault();
+    let m;
+    if(d.src==='wikipedia'&&(m=href.match(/^\/wiki\/([^#?]+)/))&&!/^(File|Special|Help|Wikipedia|Category|Template|Portal|Talk):/i.test(decodeURIComponent(m[1]))) return load(`src=wikipedia&lang=${lang}&title=${m[1]}`);
+    if((m=href.match(/news\.ycombinator\.com\/item\?id=(\d+)/))) return load(`src=hackernews&id=${m[1]}`);
+    if(/^https?:\/\//.test(href)||href.startsWith('//')){ show('old'); $('#ou').value=href.replace(/^\/\//,'https://'); openOld($('#ou').value); }
+  });
+  if(focus){const el=document.getElementById('c'+focus); if(el){el.style.background='#ffffa8';el.scrollIntoView({block:'center'})}}
 }
 
-/* ── write with proof-of-process (port of packages/provenance) ── */
-const ev=[]; let t0=null, last=0;
-const wb=$('#wb');
-wb.addEventListener('paste',e=>{t0??=performance.now();ev.push({t:performance.now()-t0,k:'p',n:(e.clipboardData?.getData('text')||'').length});queueMicrotask(()=>{last=wb.value.length;score()})});
+/* ── old web ── */
+async function openOld(u){
+  u=u.trim(); if(!u) return;
+  $('#oldout').innerHTML='<div class="loading"><i></i><i></i><i></i></div>';
+  if(S.offline){$('#oldout').innerHTML='<div class="empty">The time machine needs the live site: <a href="https://web4-humanity.pages.dev">web4-humanity.pages.dev</a></div>';return}
+  const r=await api('/api/wayback?url='+encodeURIComponent(u)).catch(()=>null);
+  if(!r||r.status!==200){$('#oldout').innerHTML=`<div class="empty">${esc(r?.d?.message||'The Internet Archive did not answer. Try again.')}</div>`;return}
+  const s=r.d;
+  $('#oldout').innerHTML=`<div id="frame"><div class="bar"><span><b>${esc(s.original)}</b> · captured ${esc(s.date)}</span><a href="${esc(s.archive)}" target="_blank" rel="noopener" style="color:#000">open full page ↗</a></div>
+    <iframe src="${esc(s.frame)}" title="${esc(s.original)} as of ${esc(s.date)}" referrerpolicy="no-referrer" sandbox="allow-same-origin allow-popups"></iframe></div>
+    <p class="dim" style="font-size:13px">Copy kept by the Internet Archive. Links inside may lead to other captures; Web4 only guarantees the page you opened.</p>`;
+}
+$('#of').addEventListener('submit',e=>{e.preventDefault();openOld($('#ou').value)});
+
+/* ── write ── */
+const ev=[]; let t0=null, lastLen=0; const wb=$('#wb');
+wb.addEventListener('paste',e=>{t0??=performance.now();ev.push({t:Math.round(performance.now()-t0),k:'p',n:(e.clipboardData?.getData('text')||'').length});queueMicrotask(()=>{lastLen=wb.value.length;score()})});
 wb.addEventListener('input',e=>{
   if(e.inputType==='insertFromPaste') return;
-  t0??=performance.now(); const d=wb.value.length-last; last=wb.value.length; if(!d) return;
-  ev.push({t:performance.now()-t0,k:d>0?'i':'d',n:Math.abs(d)}); score();
+  t0??=performance.now(); const d=wb.value.length-lastLen; lastLen=wb.value.length; if(!d) return;
+  ev.push({t:Math.round(performance.now()-t0),k:d>0?'i':'d',n:Math.abs(d)}); score();
 });
 function feats(){
   let ty=0,pa=0,de=0,prev; const iv=[];
   for(const e of ev){ if(e.k==='i')ty+=e.n; else if(e.k==='p')pa+=e.n; else de+=e.n; if(e.k!=='p'){ if(prev!==undefined) iv.push(e.t-prev); prev=e.t } }
   const sh=iv.filter(x=>x<2000), act=sh.reduce((a,b)=>a+b,0)/6e4;
-  return {ty,pa,de,paste:Math.min(1,pa/Math.max(1,ty+pa-de)),rev:ty?de/ty:0,cv:sh.length>1?cv(sh):0,pause:iv.length?iv.filter(x=>x>=2000).length/iv.length:0,cpm:act>0?ty/act:0};
-}
-function pscore(f){
-  const r=[]; let s=.3*(1-Math.min(1,f.paste/.3)); if(f.paste>.3) r.push(Math.round(f.paste*100)+'% of the text was pasted');
-  s+=.2*Math.min(1,f.rev/.08); if(f.rev<.02&&f.ty>40) r.push('almost no corrections, like copying');
-  s+=.2*Math.min(1,f.cv>=.35&&f.cv<=2.5?1:f.cv/.35); if(f.cv<.2&&f.ty>40) r.push('typing rhythm is machine-regular');
-  s+=.15*Math.min(1,f.pause/.02);
-  s+=.15*(f.cpm>0&&f.cpm<450?1:0); if(f.cpm>=450) r.push('faster than a person types');
-  return {s:Math.round(s*1000)/1000,r};
-}
-const SLOP=["delve","tapestry","testament to","fast-paced","ever-evolving","navigate the complexities","it is important to note","in conclusion","furthermore","moreover","unlock the potential","seamlessly","leverage","holistic","game-changer","in the realm of","plays a crucial role","multifaceted"];
-function slop(text){
-  const words=(text.toLowerCase().match(/[a-z']+/g)||[]).length||1, low=text.toLowerCase();
-  const n=SLOP.reduce((a,w)=>a+low.split(w).length-1,0);
-  return {rate:n/words*1000,disc:/as an ai( language)? model|as a large language model/.test(low)};
+  return {ty,pa,de,paste:Math.min(1,pa/Math.max(1,ty+pa-de)),rev:ty?de/ty:0,cv:cv(sh),pause:iv.length?iv.filter(x=>x>=2000).length/iv.length:0,cpm:act>0?ty/act:0};
 }
 function score(){
-  const f=feats(), p=pscore(f);
-  if(!ev.length){$('#wm').style.width='0';$('#ws').textContent='human score —';$('#wf').textContent='';$('#tl').innerHTML='';return p}
-  $('#wm').style.width=`calc(${p.s*100}% - 4px)`;
-  $('#ws').textContent=`human score ${p.s.toFixed(3)} · ${p.s>=.72?'human':p.s>=.45?'uncertain':'synthetic'}`;
+  const f=feats();
+  if(!ev.length){$('#wm').style.width='0';$('#ws').textContent='human score —';$('#wf').textContent='';$('#tl').innerHTML='';return}
+  let s=.3*(1-Math.min(1,f.paste/.3))+.2*Math.min(1,f.rev/.08)+.2*Math.min(1,f.cv>=.35&&f.cv<=2.5?1:f.cv/.35)+.15*Math.min(1,f.pause/.02)+.15*(f.cpm>0&&f.cpm<450?1:0);
+  $('#wm').style.width=`calc(${s*100}% - 4px)`;
+  $('#ws').textContent=`human score ${s.toFixed(3)} · ${s>=.72?'human':s>=.45?'uncertain':'synthetic'}`;
   $('#wf').textContent=`${f.ty} typed · ${f.pa} pasted · ${f.de} deleted · rhythm ${f.cv.toFixed(2)}`;
-  $('#tl').innerHTML=ev.slice(-320).map(e=>`<i class="${e.k==='d'?'d':e.k==='p'?'p':''}" style="height:${e.k==='p'?100:18+Math.round(e.t)%41*2}%"></i>`).join('');
-  return p;
+  $('#tl').innerHTML=ev.slice(-320).map(e=>`<i class="${e.k==='d'?'d':e.k==='p'?'p':''}" style="height:${e.k==='p'?100:18+e.t%41*2}%"></i>`).join('');
 }
 $('#pub').onclick=async()=>{
-  const title=$('#wt').value.trim(), body=wb.value.trim();
-  const out=$('#verdict');
+  const out=$('#verdict'), body=wb.value.trim();
   if(body.length<60){out.innerHTML='<div class="v">Write a little more first. At least a few sentences.</div>';return}
-  const p=score(), sl=slop(body), reasons=[...p.r];
-  let decision;
-  if(sl.disc){decision='reject';reasons.unshift('the text says it was written by an AI')}
-  else if(p.s<.45){decision='reject'}
-  else if(p.s<.72||sl.rate>40){decision='quarantine';if(sl.rate>40)reasons.push('reads like generic machine prose')}
-  else decision='admit';
-  if(decision==='admit'){
-    const s=store.get('w4-session')||{nul:'anon'};
-    const post={url:'web4://h:'+s.nul+'/'+(await sha(body)).slice(0,8),title:title||body.split(/[.\n]/)[0].slice(0,60),body,seen:[new Date().toLocaleDateString('en-CA')],tags:['written here'],era:'human-verified',trust:p.s,score:p.s.toFixed(2),author:s.nul};
-    const posts=store.get('w4-posts')||[]; posts.push(post); store.set('w4-posts',posts); stats();
-    out.innerHTML=`<div class="v admit"><b>Admitted.</b> Sealed with score ${p.s.toFixed(3)} and indexed. Search for it under “written here”.</div>`;
-    wb.value='';$('#wt').value='';ev.length=0;t0=null;last=0;score();
-  } else if(decision==='quarantine'){
-    out.innerHTML=`<div class="v"><b>Sent to a jury of seven people.</b> Software is unsure about this one, and software never gets the final word.<ul>${reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
-  } else {
-    out.innerHTML=`<div class="v"><b>Not admitted.</b><ul>${(reasons.length?reasons:['the writing process does not look human']).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="dim">Type it in your own words and try again.</p></div>`;
-  }
+  if(S.offline){out.innerHTML='<div class="v">Publishing needs the live site: <a href="https://web4-humanity.pages.dev">web4-humanity.pages.dev</a></div>';return}
+  out.innerHTML='<div class="loading"><i></i><i></i><i></i></div>';
+  const r=await api('/api/posts',{method:'POST',body:JSON.stringify({title:$('#wt').value,body:wb.value,events:ev})}).catch(()=>null);
+  if(!r){out.innerHTML='<div class="v">Could not reach Web4. Your text is still here.</div>';return}
+  const d=r.d, reasons=(d.reasons||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  if(r.status===201){out.innerHTML=`<div class="v admit"><b>Admitted.</b> The server re-checked your writing record (score ${d.score.toFixed(3)}) and published it. Anyone on Web4 can now find it.</div>`;wb.value='';$('#wt').value='';ev.length=0;t0=null;lastLen=0;score()}
+  else if(r.status===202) out.innerHTML=`<div class="v"><b>Sent to a jury of seven people.</b> Software is unsure about this one, and software never gets the final word.<ul>${reasons}</ul></div>`;
+  else if(r.status===503) out.innerHTML='<div class="v">Publishing opens soon: the shared storage for posts is not switched on yet.</div>';
+  else out.innerHTML=`<div class="v"><b>Not admitted.</b><ul>${reasons||'<li>the writing process does not look human</li>'}</ul><p class="dim">Type it in your own words and try again.</p></div>`;
 };
-
-/* ── vault view ── */
-async function vault(){
-  const pre=PAGES.slice().sort((a,b)=>a.seen[0].localeCompare(b.seen[0]));
-  const ys={}; for(const p of pre)(ys[yearOf(p)]??=[]).push(p);
-  let html=''; for(let y=1998;y<=2022;y++){ const list=ys[y]||[];
-    html+=`<div class="yr"><span class="dim">${y}</span><div>${list.map(p=>`<i tabindex="0" role="button" title="${esc(p.title)}" data-i="${PAGES.indexOf(p)}"></i>`).join('')}</div><span class="dim">${list.length||''}</span></div>`; }
-  html+=`<div class="cut">2022-11-30 · synthetic era begins · the Vault closes</div>`;
-  const mine=(store.get('w4-posts')||[]).length;
-  html+=`<div class="yr"><span class="dim">after</span><div class="dim" style="font-size:13px;align-items:center">${mine?mine+' written here, each sealed with proof-of-process':'only verified human writing'}</div><span></span></div>`;
-  $('#years').innerHTML=html;
-  $$('#years i').forEach(n=>{const go=()=>read(+n.dataset.i,'');n.onclick=go;n.onkeydown=e=>{if(e.key==='Enter')go()}});
-  const ids=await Promise.all(all().map(x=>sha(x.body).then(h=>'h1'+h)));
-  const {root}=await merkle(ids,0);
-  $('#logbox').innerHTML=`<b>transparency log</b><br>size ${ids.length} · root ${root}<br><span class="dim">computed in your browser from the pages themselves. Change one letter of any page and this root changes.</span>`;
-}
 
 /* ── boot ── */
 if(navigator.webdriver){ $('#bot').classList.remove('hide'); $('#gate').classList.add('hide'); }
-else { const s=store.get('w4-session'); if(s&&Date.now()-s.at<12*3600e3) enter(s); }
+else { const s=store.get('w4-s'); if(s&&s.session&&Date.now()-s.at<12*3600e3){S=s;enter()} }
 }
 </script>
 </body>
