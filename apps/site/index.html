@@ -105,7 +105,6 @@ button,input,textarea,select{font:inherit;color:inherit}
 form.big{display:flex;max-width:720px;margin:30px auto 14px;border:3px solid #fff;box-shadow:0 0 0 5px #000,0 0 0 7px #fff}
 form.big input{flex:1;background:#000;border:0;padding:18px 20px;font-size:19px;outline:none}
 form.big button{background:#fff;color:#000;border:0;padding:0 28px;font-weight:800;font-size:17px;cursor:pointer}
-.ideas{font-size:15px;color:var(--dim)}.ideas a{color:#fff;margin:0 6px}
 .since{font:13px var(--mono);color:var(--dim);margin-top:26px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
 .since b{color:#fff}
 section.band{padding:72px 0;border-bottom:1px solid var(--line)}
@@ -326,7 +325,6 @@ const go=(h)=>{ if(location.hash===h) route(); else location.hash=h; };
 $('#tq').addEventListener('submit',e=>{e.preventDefault();const q=$('#tqi').value.trim();if(q)go('#/search?q='+encodeURIComponent(q))});
 
 /* ── home ── */
-const IDEAS=['bike chain skips','sourdough starter','first website','how to learn piano as an adult','lichen'];
 const LAND=[['info.cern.ch','1992','The first website ever made'],['spacejam.com','1996','A film site that never changed'],['geocities.com/Area51','1999','Sci-fi homesteads of GeoCities'],['zombo.com','1999','You can do anything'],['web.archive.org/web/2004/google.com','2004','Search, before it ranked for ads'],['old.reddit.com','2012','Forums run by people'],['slashdot.org','2001','News for nerds'],['craigslist.org','2005','The plainest page on the web']];
 function home(){
   view.innerHTML=`
@@ -335,7 +333,6 @@ function home(){
     <h1>The internet before the machines.</h1>
     <p class="lead">Search Wikipedia, Hacker News and Stack Exchange exactly as people left them on 29 November 2022, the day before ChatGPT. Browse any website as it was. No generated text, no generated images, no bots.</p>
     <form class="big" id="hq" role="search"><input id="hqi" type="search" autocomplete="off" placeholder="Search what people wrote" aria-label="Search"><button>Search</button></form>
-    <div class="ideas">Try ${IDEAS.map(t=>`<a href="#/search?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('·')}</div>
     <div class="since"><span>cut-off <b>2022-11-30</b></span><span>frozen <b>${days.toLocaleString('en')}</b> days ago</span><span>machines allowed <b>0</b></span></div>
   </div></section>
 
@@ -452,7 +449,7 @@ async function old(p){
   const url=p.get('url')||'', year=+(p.get('year')||2022);
   view.innerHTML=`<div class="wrap" style="padding-top:14px"><p class="dim" style="margin:0;font-size:15px"><b style="color:#fff">Old web.</b> Any address, exactly as the Internet Archive captured it. Pick a year: Web4 opens the last copy made before the end of it, never anything after 29 November 2022.</p>
     <div class="chrome" style="margin-bottom:0"><form class="bar" id="of"><input type="text" id="ou" value="${esc(url)}" placeholder="example.com" aria-label="Address" autocomplete="off"><label class="yr">year <input type="range" id="oy" min="1996" max="2022" value="${year}"><output id="oyv">${year}</output></label><button class="btn">Open</button></form>
-    <div id="oo">${url?'<div class="loading"><i></i><i></i><i></i></div>':`<div class="idle">Try ${LAND.map(([u,y])=>`<a href="#/old?url=${encodeURIComponent(u)}&year=${y}">${esc(u)}</a>`).join(' · ')}</div>`}</div></div></div>`;
+    <div id="oo">${url?'<div class="loading"><i></i><i></i><i></i></div>':`<div class="idle">Type an address and choose a year.</div>`}</div></div></div>`;
   $('#oy').oninput=()=>$('#oyv').textContent=$('#oy').value;
   $('#of').addEventListener('submit',e=>{e.preventDefault();const u=$('#ou').value.trim();if(u)go(`#/old?url=${encodeURIComponent(u)}&year=${$('#oy').value}`)});
   if(!url) return;
