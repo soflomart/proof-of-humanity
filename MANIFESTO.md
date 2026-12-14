@@ -52,3 +52,5 @@ the law.
 3. **Privacy by construction.** Zero-knowledge where possible, commitments where not, nothing where neither.
 4. **Slowness is a feature.** Human pace limits, no infinite scroll, no engagement ranking.
 5. **Everything is auditable.** Every admission, revocation and checkpoint is in a public Merkle log.
+
+*— The Web4 authors*
