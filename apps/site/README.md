@@ -1,19 +1,26 @@
 # apps/site — the Web4 front door
 
-A single static page, no build step, no dependencies. What a visitor experiences:
+**Live: https://web4-humanity.pages.dev** · Cloudflare Pages, auto-deploys from `main`.
 
-1. **Gate** — tap a square 8 times. Rhythm variance and tap jitter decide whether you're a person
-   (port of `packages/passport/src/liveness.ts`). Automated browsers (`navigator.webdriver`) get a 403.
-2. **Search** — BM25 × provenance over the sample Vault (port of `packages/search`), with era filters.
-3. **Read** — every result opens with its archival proof: content hash, two pre-2022 witnesses, and a
-   Merkle inclusion proof **verified in your browser** with WebCrypto.
-4. **Write** — Proof-of-Process scoring as you type (port of `packages/provenance`) and the Sieve
-   decision on publish: admit, send to jury, or reject with reasons. Admitted posts become searchable.
-5. **Vault** — the archive as a timeline that ends at 2022-11-30, with the live transparency-log root.
+The internet as people wrote it, frozen at **30 November 2022**.
 
-Live at **https://web4-humanity.pages.dev** — deployed on Cloudflare Pages (auto-deploys from `main`) with `_headers` (noai) and `robots.txt` (27 AI crawlers disallowed).
-The archive pages are sample content written for the demo.
+| | What it does | Where it runs |
+|---|---|---|
+| **Gate** | 8 taps; rhythm variance + tap jitter scored on the server → Human Session (HMAC, 12 h). `navigator.webdriver` → 403. | `functions/api/session.js` |
+| **Agent Shield** | 27 AI crawlers/agents + automation clients get **403 at the edge**; `/api/*` without a session → 401; every response `X-Robots-Tag: noai`. | `functions/_middleware.js` |
+| **Search** | Real archives, all filtered to items created before the cut-off: English **Wikipedia** (search, then the last revision saved before 2022-11-30), **Hacker News** (stories + comments, `created_at < epoch`), **Stack Exchange** (5 sites, `todate=epoch`). Interleaved, no ads, same for everyone. | `functions/api/search.js` + browser (Stack Exchange) |
+| **Reader** | Full Wikipedia article *as of its pre-cut-off revision*, full HN threads (every comment before the cut-off), SE questions + pre-cut-off answers, with a proof panel and a link to verify at the source. | `functions/api/read.js` |
+| **Old web** | Any address → the last Internet Archive capture made before 2022-11-30, embedded. | `functions/api/wayback.js` |
+| **Write** | Proof-of-Process recorded in the browser, **re-scored on the server**, admitted posts stored in Cloudflare KV and returned in everyone's search. | `functions/api/posts.js` |
 
-```bash
-npx wrangler pages deploy apps/site --project-name web4
-```
+Shared logic lives in [`server/lib.js`](../../server/lib.js) (Web-platform JS: runs on Workers and Node 22).
+
+### Configuration
+
+| Binding | Type | Purpose |
+|---|---|---|
+| `POSTS` | KV namespace | published posts; also stores a generated session-signing key if `SESSION_SECRET` is unset |
+| `SESSION_SECRET` | secret (optional) | override the session-signing key |
+| `SE_KEY` | variable (optional) | Stack Exchange API key for higher quotas |
+
+When opened somewhere without the API (e.g. a static preview), the page falls back to a small labelled sample archive.
