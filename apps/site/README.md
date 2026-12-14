@@ -11,7 +11,7 @@ A single static page, no build step, no dependencies. What a visitor experiences
    decision on publish: admit, send to jury, or reject with reasons. Admitted posts become searchable.
 5. **Vault** — the archive as a timeline that ends at 2022-11-30, with the live transparency-log root.
 
-Deployed on Cloudflare Pages with `_headers` (noai) and `robots.txt` (27 AI crawlers disallowed).
+Live at **https://web4-humanity.pages.dev** — deployed on Cloudflare Pages (auto-deploys from `main`) with `_headers` (noai) and `robots.txt` (27 AI crawlers disallowed).
 The archive pages are sample content written for the demo.
 
 ```bash

@@ -17,7 +17,7 @@
 [![Biometrics stored](https://img.shields.io/badge/biometrics_stored-none-000?style=flat-square&labelColor=fff)](docs/privacy.md)
 [![PRs](https://img.shields.io/badge/PRs-human--written_only-000?style=flat-square&labelColor=fff)](CONTRIBUTING.md)
 
-**[🌐 Live site](apps/site)** · **[Manifesto](MANIFESTO.md)** · **[Walkthrough](docs/walkthrough.md)** · **[Architecture](docs/architecture.md)** · **[RFCs](specs)** · **[API](docs/api.md)** · **[Threat model](docs/threat-model.md)** · **[Roadmap](ROADMAP.md)**
+**[🌐 Live: web4-humanity.pages.dev](https://web4-humanity.pages.dev)** · **[Manifesto](MANIFESTO.md)** · **[Walkthrough](docs/walkthrough.md)** · **[Architecture](docs/architecture.md)** · **[RFCs](specs)** · **[API](docs/api.md)** · **[Threat model](docs/threat-model.md)** · **[Roadmap](ROADMAP.md)**
 
 </div>
 
