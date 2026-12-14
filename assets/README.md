@@ -10,6 +10,10 @@
 | `demo/cli-*.svg` | animated terminal recordings of real `poh` output | `scripts/assets/build_svgs.py` + `demo/*.json` |
 | `demo/proof-of-process-live.gif` | screen recording of `apps/web/writer.html` | Playwright capture |
 
+## Screenshots of the live beta
+
+Real browser screenshots and a screen recording of https://web4-humanity.pages.dev, captured with Playwright on 2026-12-14. Hosted off-repo; linked from the main README.
+
 ## Disclosure: promotional renders
 
 The pixel-art illustrations and the hero / trailer video linked from the README are **AI-generated

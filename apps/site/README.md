@@ -2,7 +2,9 @@
 
 **Live: https://web4-humanity.pages.dev** · Cloudflare Pages, auto-deploys from `main`.
 
-The internet as people wrote it, frozen at **30 November 2022**.
+The internet as people wrote it, frozen at **30 November 2022**. **Public test version.**
+
+<img src="https://d2ol7oe51mr4n9.cloudfront.net/user_33EcPStU2KfaxLx3yJsepSmJQhj/0d3fa984-1b7c-4ab6-93b7-7307d82b0829.gif" width="100%" alt="Web4 beta flow">
 
 | | What it does | Where it runs |
 |---|---|---|

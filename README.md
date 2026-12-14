@@ -17,7 +17,7 @@
 [![Biometrics stored](https://img.shields.io/badge/biometrics_stored-none-000?style=flat-square&labelColor=fff)](docs/privacy.md)
 [![PRs](https://img.shields.io/badge/PRs-human--written_only-000?style=flat-square&labelColor=fff)](CONTRIBUTING.md)
 
-**[🌐 Live: web4-humanity.pages.dev](https://web4-humanity.pages.dev)** · **[Manifesto](MANIFESTO.md)** · **[Walkthrough](docs/walkthrough.md)** · **[Architecture](docs/architecture.md)** · **[RFCs](specs)** · **[API](docs/api.md)** · **[Threat model](docs/threat-model.md)** · **[Roadmap](ROADMAP.md)**
+**[🌐 Live beta](#-live-beta--try-web4-today)** · **[web4-humanity.pages.dev](https://web4-humanity.pages.dev)** · **[Manifesto](MANIFESTO.md)** · **[Walkthrough](docs/walkthrough.md)** · **[Architecture](docs/architecture.md)** · **[RFCs](specs)** · **[API](docs/api.md)** · **[Threat model](docs/threat-model.md)** · **[Roadmap](ROADMAP.md)**
 
 </div>
 
@@ -35,6 +35,106 @@
 > **The darknet hides from the law. Web4 hides from machines.**
 > A layer of the internet where every reader is a verified person, every page was made by one,
 > and the web as it existed *before* generative AI is sealed and searchable.
+
+## 🌐 Live beta — try Web4 today
+
+<div align="center">
+
+[![Open the live beta](https://img.shields.io/badge/OPEN_THE_LIVE_BETA-web4--humanity.pages.dev-000?style=for-the-badge&labelColor=fff)](https://web4-humanity.pages.dev)
+[![Status](https://img.shields.io/badge/status-public_test_version-fff?style=for-the-badge&labelColor=000)](https://web4-humanity.pages.dev)
+[![Hosting](https://img.shields.io/badge/Cloudflare_Pages-edge-fff?style=for-the-badge&labelColor=000&logo=cloudflare&logoColor=fff)](apps/site)
+
+<a href="https://web4-humanity.pages.dev"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_33EcPStU2KfaxLx3yJsepSmJQhj/0d3fa984-1b7c-4ab6-93b7-7307d82b0829.gif" width="100%" alt="Web4 beta: search, prove you are a person, open a site exactly as it was"></a>
+
+<sub>Real recording of the live site: search → prove you're a person → results → the site opens exactly as it was.</sub>
+
+</div>
+
+> [!NOTE]
+> **This is a public test version.** It is the first working slice of the protocol described in this repository,
+> running on real data, so you can see how Web4 feels before the full network exists.
+> Expect rough edges, slow archive pages and the occasional missing result. Everything you see is live, nothing is mocked.
+
+**[web4-humanity.pages.dev](https://web4-humanity.pages.dev)** is a search engine for **the internet as people left it on 29 November 2022**,
+the day before ChatGPT launched and generated content became a commodity. Nothing newer than that date comes from the open web.
+The only new content is what verified people write on Web4 itself.
+
+### What you can do in two minutes
+
+1. **Search anything.** The first search asks you to prove you're a person (8 taps, no account, no biometrics).
+2. **Browse the whole web.** The **Web** tab searches the Internet Archive's index of every archived site; Wikipedia, Hacker News and Stack Exchange are extra tabs.
+3. **Open a result.** It opens **as the original page**, full screen, from its last real capture before the cut-off: Space Jam in 1998, Wikipedia in its 2022 skin, GeoCities in 1999.
+4. **Travel in time.** In **Old web**, type any address and drag the year slider anywhere from 1996 to 2022.
+5. **Write.** Type a post yourself. The server re-checks *how* it was typed; pasted chatbot text is refused. Admitted posts appear in the **Human feed** and in everyone's search.
+6. **Be a bot.** Visit the site as `GPTBot`, `ClaudeBot` or `python-requests`. You'll get a 403 before a single byte of content.
+
+### Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_33EcPStU2KfaxLx3yJsepSmJQhj/be3528e3-0ba6-4d10-9885-27fc6657a3af.png" alt="Home"><br><b>Home.</b> One search box. The counter shows how long the web has been frozen and how many machines are allowed in: zero.</td>
+<td width="50%"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_33EcPStU2KfaxLx3yJsepSmJQhj/e7cfaa3d-4608-4ed0-981b-b4582a851ecf.png" alt="Verify"><br><b>Prove you're a person.</b> Tap a square 8 times. The server scores only the rhythm and hands out a random 12-hour pseudonym. No account, no face, no fingerprint.</td>
+</tr>
+<tr>
+<td><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_33EcPStU2KfaxLx3yJsepSmJQhj/704551cb-7e5a-44e1-a3c8-aa7bc653669d.png" alt="Results"><br><b>Results from the whole web.</b> Archived sites with the years they existed, mixed with Wikipedia, Hacker News and Stack Exchange. On the right, the Wikipedia article as it stood in November 2022.</td>
+<td><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_33EcPStU2KfaxLx3yJsepSmJQhj/134360cf-4cf0-4acc-9b53-f704c8743059.png" alt="Site as it was"><br><b>Sites open as they were.</b> spacejam.com from its December 1998 capture, full screen and interactive. The bar on top says exactly which copy you are looking at.</td>
+</tr>
+<tr>
+<td><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_33EcPStU2KfaxLx3yJsepSmJQhj/306980ab-7b58-4b91-bc0b-eef53a5540bf.png" alt="Wikipedia 2022"><br><b>Wikipedia, before the machines.</b> The real article page captured on 20 Nov 2022, in the skin Wikipedia used back then.</td>
+<td><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_33EcPStU2KfaxLx3yJsepSmJQhj/5d23c255-0bab-4d72-a31d-2941300ab972.png" alt="Old web"><br><b>Old web.</b> Any address plus a year slider. Here: GeoCities Area51, October 1999.</td>
+</tr>
+<tr>
+<td><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_33EcPStU2KfaxLx3yJsepSmJQhj/d68a9b61-3b1c-4883-aa37-5e44e6fab1e5.png" alt="Write"><br><b>Write with Proof-of-Process.</b> Live human score from typing rhythm, corrections and pauses. Only timings are recorded, never keys.</td>
+<td><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_33EcPStU2KfaxLx3yJsepSmJQhj/837d17d4-b389-48fa-b37a-2697a6766d2e.png" alt="403 for AI agents"><br><b>What an AI crawler sees.</b> <code>GPTBot</code> gets a 403 at the edge. So do other AI agents, headless browsers and scripts.</td>
+</tr>
+</table>
+
+### How the beta works
+
+```mermaid
+flowchart LR
+    U([Person]) -->|8 taps| S[/api/session<br/>rhythm scored on server/]
+    B([AI agent / script]) -. 403 .-x E
+    S -->|12h Human Session| E{Edge middleware<br/>Agent Shield}
+    E --> Q[/api/search/]
+    Q --> IA[(Internet Archive<br/>site index)]
+    Q --> WP[(Wikipedia<br/>revisions ≤ 2022-11-29)]
+    Q --> HN[(Hacker News<br/>items ≤ 2022-11-29)]
+    U -. in browser .-> SE[(Stack Exchange<br/>todate = cut-off)]
+    E --> O[/api/open/] --> WB[(Wayback capture<br/>≤ 2022-11-29)]
+    E --> P[/api/posts/] --> KV[(Cloudflare KV)]
+```
+
+| Piece | What it does | Code |
+|---|---|---|
+| **Edge middleware** | Refuses 27 AI crawlers/agents and automation clients with 403, requires a Human Session for every API call, marks every response `noai` | [`functions/_middleware.js`](functions/_middleware.js) |
+| **Human Session** | Scores the tap rhythm on the server, issues an HMAC-signed pseudonym for 12 h | [`functions/api/session.js`](functions/api/session.js) |
+| **Search** | Fans out to the Internet Archive site index, Wikipedia and Hacker News; keeps only items created before the cut-off | [`functions/api/search.js`](functions/api/search.js) |
+| **Original page** | Finds the last *substantial* capture before the cut-off (skipping parked pages and stubs) and opens it full screen | [`functions/api/open.js`](functions/api/open.js) |
+| **Old web** | Same, for any address and any year from 1996 to 2022 | [`functions/api/wayback.js`](functions/api/wayback.js) |
+| **Write** | Re-computes the Proof-of-Process score from the raw event log, admits / quarantines / rejects, stores admitted posts in KV | [`functions/api/posts.js`](functions/api/posts.js) |
+| **Shared logic** | Plain Web-platform JavaScript, runs on Workers and Node 22 | [`server/lib.js`](server/lib.js) |
+| **Front end** | One static HTML file, no build step, no frameworks | [`apps/site/index.html`](apps/site/index.html) |
+
+### Beta vs. the full protocol
+
+| | In the beta | Full protocol ([RFCs](specs)) |
+|---|---|---|
+| Proving personhood | 8-tap rhythm check | Liveness ceremony **+ 3 vouches** → Human Passport ([RFC-0001](specs/RFC-0001-human-passport.md)) |
+| Pseudonyms | random per session | ZK scoped nullifiers, one person = one account per site |
+| Pre-AI archive | live from Internet Archive, Wikipedia, HN, SE | Multi-witness **Vault** with a signed transparency log ([RFC-0004](specs/RFC-0004-the-vault.md)) |
+| New writing | server-side Proof-of-Process + stylometry | + Human Jury for quarantined posts ([RFC-0006](specs/RFC-0006-human-jury.md)) |
+| Agent blocking | User-Agent + automation fingerprints + session | + device attestation, HumanPace rate limits at scale |
+
+### Known limitations
+
+- Archive pages can take **3–10 seconds** to load; that's the Internet Archive serving a page from 1998.
+- The Web tab searches **site names and descriptions**, not every page's full text. You find the site, then browse it like it's 2005.
+- Links *inside* an opened archive page may lead to captures made after the cut-off. Web4 guarantees the date of the page you opened.
+- Stack Exchange answers edited by people after 2022 are shown and labelled.
+- The 8-tap check stops casual scripts, not a determined attacker. It's a stand-in for the full Human Passport.
+
+Found a bug, a false positive, or a way past the shield? [Open an issue](https://github.com/soflomart/proof-of-humanity/issues/new/choose). Attacks on the beta are welcome; see [SECURITY.md](SECURITY.md).
 
 ## Why
 
