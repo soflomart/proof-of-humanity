@@ -13,7 +13,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (!q) return json({ query: q, results: [] });
 
   const cache = caches.default;
-  const key = new Request(`https://cache.web4/search?q=${encodeURIComponent(q.toLowerCase())}&lang=${lang}&src=${src}`);
+  const key = new Request(`https://cache.web4/v2/search?q=${encodeURIComponent(q.toLowerCase())}&lang=${lang}&src=${src}`);
   const hit = await cache.match(key);
   if (hit) return hit;
 

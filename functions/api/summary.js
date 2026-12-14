@@ -5,7 +5,7 @@ export async function onRequestGet({ request, waitUntil }) {
   const rev = new URL(request.url).searchParams.get('rev') || '';
   if (!/^\d+$/.test(rev)) return json({ error: 'E_POLICY', message: 'rev required' }, 400);
   const cache = caches.default;
-  const key = new Request('https://cache.web4/summary?rev=' + rev);
+  const key = new Request('https://cache.web4/v2/summary?rev=' + rev);
   const hit = await cache.match(key);
   if (hit) return hit;
   try {
