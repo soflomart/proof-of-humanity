@@ -111,6 +111,28 @@ async function getJSON(url, init = {}) {
 }
 
 /* ───────────── sources ───────────── */
+/**
+ * The whole web: the Internet Archive's own index of archived websites.
+ * Each result is a real site with the years it was captured; Web4 opens it
+ * through its last capture before the cut-off (or before its own last year).
+ */
+export async function searchWeb(q, limit = 30) {
+  const d = await getJSON(`https://web.archive.org/__wb/search/anchor?q=${encodeURIComponent(q)}`);
+  const list = (Array.isArray(d) ? d : []).filter((x) => x && x.link && x.first_captured && x.first_captured <= 2022 && (x.capture || 0) >= 2);
+  // keep the archive's relevance order, but let well-archived (= widely visited) sites rise a little
+  const ranked = list.map((x, i) => ({ x, r: i - Math.min(8, Math.log10((x.capture || 1)) * 2) })).sort((a, b) => a.r - b.r).map((o) => o.x);
+  return ranked.slice(0, limit).map((x) => {
+    const last = Math.min(2022, x.last_captured || 2022);
+    return {
+      src: 'web', id: x.link, url: x.link, host: x.display_name || x.name,
+      title: (x.display_name || x.name || '').replace(/^www\./, ''),
+      snippet: strip(x.text || x.snippet || ''),
+      first: x.first_captured, last, captures: x.capture || 0,
+      date: `${x.first_captured}-01-01T00:00:00Z`,
+    };
+  });
+}
+
 // English only.
 const wikiApi = () => 'https://en.wikipedia.org/w/api.php';
 
@@ -206,6 +228,10 @@ export async function openOriginal(src, p) {
     if (!rev) return null;
     const url = `https://en.wikipedia.org/w/index.php?oldid=${encodeURIComponent(rev)}`;
     return { mode: 'revision', original: url, frame: url, archive: url, date: null };
+  }
+  if (src === 'web') {
+    const snap = await wayback(String(p.url || ''), p.year).catch(() => null);
+    return snap ? { mode: 'archive', ...snap } : null;
   }
   if (src === 'hackernews') {
     const snap = await wayback(`news.ycombinator.com/item?id=${encodeURIComponent(p.id)}`).catch(() => null);
