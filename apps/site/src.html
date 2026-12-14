@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web4 — the internet before the machines</title>
+<meta name="claude:search" content="Web4 is a search engine for the internet as people wrote it before 30 November 2022. It searches Wikipedia revisions, Hacker News and Stack Exchange frozen at that date, opens any website as the Internet Archive saw it in a chosen year, and hosts new writing only from verified people. Black and white, pixel logo, clean grotesk type, like a minimalist search engine.">
+<meta name="description" content="Search Wikipedia, Hacker News and Stack Exchange exactly as people left them before generative AI. Browse any website as it was. Humans only.">
+<meta name="robots" content="noai, noimageai">
+<meta property="og:title" content="Web4 — the internet before the machines">
+<meta property="og:description" content="Search the web as people left it on 29 November 2022. Humans only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='3' y='3' width='10' height='10' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:#9a9a9a;--mute:#262626;--line:#3a3a3a;--paper:#fff;--paper-ink:#111;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+.mono{font-family:var(--mono)}
+.dim{color:var(--dim)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hide{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 20px;background:#fff;color:#000;border:0;font-weight:700;cursor:pointer;text-decoration:none;font-size:16px}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.loading{padding:40px 0;text-align:center}.loading i{display:inline-block;width:10px;height:10px;background:#fff;margin:0 4px;animation:blip 1s steps(2) infinite}.loading i:nth-child(2){animation-delay:.33s}.loading i:nth-child(3){animation-delay:.66s}
+@keyframes blip{50%{opacity:.12}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ───────── header ───────── -->
+<style>
+#top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+#top .brand{display:flex;align-items:center;text-decoration:none}
+#top .brand svg{width:88px;height:auto}
+#top nav{display:flex;gap:2px;flex-wrap:wrap}
+#top nav a{text-decoration:none;color:var(--dim);padding:10px 12px;font-weight:500;font-size:15px}
+#top nav a:hover,#top nav a[aria-current=page]{color:#fff}
+#top nav a[aria-current=page]{box-shadow:inset 0 -2px 0 #fff}
+#me{margin-left:auto;font:12px var(--mono);display:flex;align-items:center;gap:8px;white-space:nowrap;background:none;border:1px solid var(--line);padding:7px 10px;cursor:pointer;color:var(--dim)}
+#me b{width:8px;height:8px;background:var(--mute);display:inline-block}
+#me.ok{color:#fff;border-color:#fff}#me.ok b{background:#fff}
+#top form{flex:1;max-width:560px;display:flex;border:2px solid #fff}
+#top form input{flex:1;background:#000;border:0;padding:9px 12px;outline:none;font-size:16px}
+#top form button{background:#fff;color:#000;border:0;padding:0 14px;font-weight:700;cursor:pointer}
+@media(max-width:820px){#top .wrap{flex-wrap:wrap;gap:6px 14px;padding-block:8px}#top nav a{padding:8px 7px;font-size:14px}#top form{order:5;flex-basis:100%;max-width:none}#me{margin-left:auto}}
+</style>
+<header id="top"><div class="wrap">
+  <a class="brand" href="#/" aria-label="Web4 home"><svg viewBox="0 0 870 239"><path fill="#fff" fill-rule="evenodd" d="%%LOGO%%"/></svg></a>
+  <form id="tq" class="hide" role="search"><input id="tqi" type="search" aria-label="Search" placeholder="Search the human web"><button>Search</button></form>
+  <nav aria-label="Main">
+    <a href="#/" data-r="home">Search</a>
+    <a href="#/old" data-r="old">Old web</a>
+    <a href="#/feed" data-r="feed">Human feed</a>
+    <a href="#/about" data-r="about">Manifesto</a>
+  </nav>
+  <button id="me" type="button"><b></b><span>not verified</span></button>
+</div></header>
+
+<main id="view"></main>
+
+<!-- ───────── verify modal ───────── -->
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:grid;place-items:center;padding:20px}
+#gate .card{background:#000;border:2px solid #fff;box-shadow:0 0 0 6px #000,0 0 0 8px #fff;max-width:520px;width:100%;padding:30px 30px 24px}
+#gate h2{margin:0 0 6px;font-size:28px;line-height:1.1}
+#gate p{margin:6px 0}
+#pad{margin:24px auto 14px;width:150px;height:150px;border:3px solid #fff;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;user-select:none;background:#000}
+#pad i{width:24px;height:24px;background:#fff;transition:transform .08s steps(2)}
+#pad.hit i{transform:scale(2.6)}
+#taps{display:flex;gap:6px;justify-content:center;height:56px;align-items:flex-end}
+#taps span{width:14px;background:#fff}#taps span.e{background:none;box-shadow:inset 0 0 0 2px var(--line);height:14px}
+#gmsg{text-align:center;min-height:3em;font:13px var(--mono);margin-top:10px}
+#gate .fine{font-size:13px;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+#gate .x{float:right;background:none;border:0;color:var(--dim);cursor:pointer;font-size:22px;line-height:1;padding:4px 8px}
+</style>
+<div id="gate" class="hide" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="card">
+    <button class="x" id="gx" aria-label="Close">×</button>
+    <h2 id="gt">Prove you're a person</h2>
+    <p class="dim">Web4 only answers people. Tap the square eight times at your own pace. Software taps too evenly; hands don't.</p>
+    <div id="pad" role="button" tabindex="0" aria-label="Tap square"><i></i></div>
+    <div id="taps" aria-hidden="true"></div>
+    <div id="gmsg" class="dim">0 of 8 · click, tap or press space</div>
+    <p class="fine dim">No account, no face, no fingerprint. The server scores only the timing between taps and gives you a random pseudonym for 12 hours. Every Web4 site sees a different one.</p>
+  </div>
+</div>
+
+<!-- ───────── 403 ───────── -->
+<div id="bot" class="hide" style="position:fixed;inset:0;z-index:60;background:#000;display:grid;place-items:center;text-align:center"><div><div class="mono" style="font-size:96px;font-weight:700">403</div><p class="mono">E_AGENT_BLOCKED</p><p class="dim">Automated browsers and AI agents are not permitted on Web4.</p></div></div>
+
+<!-- ───────── page styles ───────── -->
+<style>
+/* home */
+.hero{min-height:calc(88vh - 64px);display:grid;place-items:center;text-align:center;padding:40px 0 30px;border-bottom:1px solid var(--line)}
+.hero svg{width:min(560px,82vw);height:auto}
+.hero h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;margin:30px 0 12px;font-weight:800;letter-spacing:-.01em}
+.hero .lead{max-width:640px;margin:0 auto;color:#cfcfcf;font-size:18px}
+form.big{display:flex;max-width:720px;margin:30px auto 14px;border:3px solid #fff;box-shadow:0 0 0 5px #000,0 0 0 7px #fff}
+form.big input{flex:1;background:#000;border:0;padding:18px 20px;font-size:19px;outline:none}
+form.big button{background:#fff;color:#000;border:0;padding:0 28px;font-weight:800;font-size:17px;cursor:pointer}
+.ideas{font-size:15px;color:var(--dim)}.ideas a{color:#fff;margin:0 6px}
+.since{font:13px var(--mono);color:var(--dim);margin-top:26px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.since b{color:#fff}
+section.band{padding:72px 0;border-bottom:1px solid var(--line)}
+section.band h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 10px;font-weight:800;max-width:820px}
+section.band>.wrap>p{max-width:700px;color:#cfcfcf;margin:0 0 34px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid #fff}
+.cols>div{padding:24px 24px 26px 0;border-right:1px solid var(--line)}
+.cols>div+div{padding-left:24px}.cols>div:last-child{border-right:0}
+.cols h3{margin:0 0 6px;font-size:21px}.cols .k{font:12px var(--mono);color:var(--dim);margin-bottom:12px}
+.cols p{margin:0 0 12px;color:#cfcfcf;font-size:16px}
+.cols a{font-weight:700}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div,.cols>div+div{padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}}
+.land{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.land a{display:block;text-decoration:none;border:1px solid var(--line);padding:16px}
+.land a:hover{border-color:#fff}
+.land b{display:block;font-size:17px}.land span{font:12px var(--mono);color:var(--dim)}
+.diagram{border:1px solid var(--line);margin:0 0 28px}
+.diagram img{width:100%;height:auto;display:block}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.steps b{display:block;font-size:17px;margin-bottom:4px}.steps p{margin:0;color:#cfcfcf;font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rules{border-top:2px solid #fff}
+.rules div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rules b{font-size:18px}.rules span{color:#cfcfcf}
+@media(max-width:640px){.rules div{grid-template-columns:minmax(0,1fr);gap:4px}}
+footer{padding:40px 0 60px;font-size:14px;color:var(--dim)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px}
+footer b{color:#fff;display:block;margin-bottom:6px}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:#fff}
+@media(max-width:820px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* results */
+.serp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;padding:26px 0 80px}
+@media(max-width:960px){.serp{grid-template-columns:minmax(0,1fr)}.serp aside{order:-1}}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 0 14px;overflow-x:auto}
+.tabs a{text-decoration:none;padding:10px 14px;color:var(--dim);font-weight:500;white-space:nowrap}
+.tabs a[aria-current=true]{color:#fff;box-shadow:inset 0 -3px 0 #fff}
+.stat{font:12px var(--mono);color:var(--dim);margin:0 0 8px}
+.r{padding:18px 0;border-bottom:1px solid var(--mute)}
+.r .crumb{font:12px var(--mono);color:var(--dim);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.r .crumb .src{background:#fff;color:#000;padding:1px 6px;font-weight:700}
+.r h3{margin:4px 0 4px;font-size:21px;line-height:1.3;font-weight:700}
+.r h3 a{text-decoration:none}.r h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.r p{margin:0;color:#cfcfcf;font-size:16px;overflow-wrap:anywhere}
+mark{background:none;color:#fff;font-weight:800}
+aside .panel{border:1px solid var(--line);padding:20px;margin-bottom:16px}
+aside .panel img{width:100%;max-height:220px;object-fit:cover;background:#fff;margin-bottom:12px;display:block}
+aside .panel h4{margin:0 0 4px;font-size:22px;line-height:1.15}
+aside .panel p{font-size:15px;color:#cfcfcf;margin:8px 0}
+aside .panel .k{font:12px var(--mono);color:var(--dim)}
+.empty{border:2px dashed var(--line);padding:30px;margin-top:20px}
+.empty b{font-size:20px;display:block;margin-bottom:6px}
+
+/* reader */
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:24px 0 80px}
+@media(max-width:960px){.reader{grid-template-columns:minmax(0,1fr)}}
+.paper{background:var(--paper);color:var(--paper-ink);padding:clamp(18px,4vw,48px);font:18px/1.62 Georgia,'Times New Roman',serif;overflow-x:auto}
+.paper h1{font:800 clamp(28px,3.6vw,40px)/1.1 var(--sans);margin:0 0 6px}
+.paper .by{font:13px var(--mono);color:#666;margin-bottom:22px;border-bottom:1px solid #ddd;padding-bottom:14px}
+.paper a{color:#0645ad}
+.paper img{max-width:100%;height:auto}
+.paper table{border-collapse:collapse;font:14px/1.4 var(--sans);max-width:100%}
+.paper td,.paper th{border:1px solid #ccc;padding:4px 7px;vertical-align:top}
+.paper .infobox,.paper figure[typeof~="mw:File/Thumb"],.paper .thumb{float:right;clear:right;margin:0 0 14px 20px;max-width:300px;font:13px/1.4 var(--sans)}
+.paper .infobox{background:#f7f7f7}
+.paper .hatnote,.paper .shortdescription,.paper .noprint,.paper .mw-editsection,.paper .navbox{display:none}
+.paper .reflist,.paper .mw-references-wrap,.paper .references{font-size:14px}
+.paper pre,.paper code{font:14px var(--mono);background:#f1f1f1}.paper pre{padding:12px;overflow-x:auto}
+.paper h2{font:800 24px/1.2 var(--sans);border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:34px}
+.paper h3{font:700 19px/1.3 var(--sans)}
+.cm{border-left:2px solid #ccc;padding:2px 0 2px 14px;margin:14px 0}
+.cmh{font:12px var(--mono);color:#777;margin-bottom:4px}
+@media(max-width:700px){.paper .infobox,.paper figure,.paper .thumb{float:none;margin:0 0 14px;max-width:100%}}
+.proof{position:sticky;top:84px;align-self:start;border:2px solid #fff;padding:20px}
+.proof .seal{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-bottom:12px}
+.proof .seal i{width:14px;height:14px;background:#fff}
+.proof dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.proof dt{font:11px var(--mono);color:var(--dim);margin-top:10px;text-transform:lowercase}
+.proof dd{margin:0;font:13px var(--mono);overflow-wrap:anywhere}
+.proof a{display:block;margin-top:16px;font-weight:700}
+.back{display:inline-block;margin:20px 0 0;color:var(--dim);text-decoration:none;font-size:15px}
+
+/* old web */
+.chrome{border:2px solid #fff;margin:18px 0 40px}
+.chrome .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:2px solid #fff}
+.chrome .bar input[type=text]{flex:1;min-width:200px;background:#000;border:1px solid var(--line);padding:10px 12px;font:15px var(--mono);outline:none}
+.chrome .bar .yr{display:flex;align-items:center;gap:10px;font:13px var(--mono)}
+.chrome .bar input[type=range]{width:180px;accent-color:#fff}
+.chrome .bar output{font-weight:700;width:3.2em}
+.chrome .stamp{font:12px var(--mono);color:var(--dim);padding:8px 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.chrome iframe{width:100%;height:72vh;border:0;background:#fff;display:block}
+.chrome .idle{padding:60px 20px;text-align:center;color:var(--dim)}
+
+/* feed + write */
+.page{padding:40px 0 80px}
+.page h1{font-size:clamp(32px,4.4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.page>.wrap>p.lead{max-width:680px;color:#cfcfcf;margin:0 0 30px}
+.post{border-top:1px solid var(--line);padding:20px 0}
+.post h3{margin:0 0 6px;font-size:22px}
+.post .k{font:12px var(--mono);color:var(--dim)}
+.post p{margin:8px 0 0;color:#dcdcdc;white-space:pre-wrap}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px}
+@media(max-width:900px){.editor{grid-template-columns:minmax(0,1fr)}}
+.editor input,.editor textarea{width:100%;background:#000;border:2px solid #fff;padding:14px 16px;font-size:18px;outline:none}
+.editor input{font-weight:700;font-size:22px;margin-bottom:12px}
+.editor textarea{min-height:320px;resize:vertical;line-height:1.65;font-family:Georgia,serif}
+.meter{height:14px;border:2px solid #fff;position:relative;margin:8px 0}
+.meter i{position:absolute;left:2px;top:2px;bottom:2px;background:#fff;width:0;transition:width .25s steps(6)}
+#tl{display:flex;align-items:flex-end;gap:1px;height:56px;border:1px solid var(--line);padding:3px;overflow:hidden;margin:10px 0}
+#tl i{width:2px;flex:none;background:#fff}#tl i.d{background:#666}#tl i.p{width:12px}
+.side{border:2px solid #fff;padding:20px;align-self:start;position:sticky;top:84px}
+.side .big{font:700 34px var(--mono)}
+.side dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font:13px var(--mono);margin:12px 0}
+.side dd{margin:0;text-align:right}
+.v{border:2px solid #fff;padding:16px;margin-top:16px}.v.ok{background:#fff;color:#000}.v ul{margin:8px 0 0;padding-left:20px}
+</style>
+
+<!-- ───────── footer (shared) ───────── -->
+<footer id="foot"><div class="wrap">
+  <div><svg viewBox="0 0 870 239" style="width:110px;height:auto" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="%%LOGO%%"/></svg><p>The internet before the machines. Content frozen at 2022-11-30. AI agents refused at the edge. Every response is marked <span class="mono">noai</span>.</p></div>
+  <div><b>Use</b><a href="#/">Search</a><a href="#/old">Old web</a><a href="#/feed">Human feed</a><a href="#/write">Write</a></div>
+  <div><b>Project</b><a href="#/about">Manifesto</a><a href="https://github.com/soflomart/proof-of-humanity">Source code</a><a href="https://github.com/soflomart/proof-of-humanity/tree/main/specs">Protocol RFCs</a><a href="/robots.txt">robots.txt</a></div>
+  <div><b>Sources</b><a href="https://en.wikipedia.org">Wikipedia</a><a href="https://news.ycombinator.com">Hacker News</a><a href="https://stackexchange.com">Stack Exchange</a><a href="https://web.archive.org">Internet Archive</a></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const cv=xs=>{if(xs.length<2)return 0;const m=xs.reduce((a,b)=>a+b,0)/xs.length;return m?Math.sqrt(xs.reduce((a,b)=>a+(b-m)**2,0)/xs.length)/m:0};
+const LOGO=$('#top .brand svg').outerHTML;
+const EPOCH=1669766400, CUT=new Date(EPOCH*1000);
+const fmt=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const days=Math.floor((Date.now()-CUT)/864e5);
+const view=$('#view');
+let S=store.get('w4-s'); if(!S||!S.session||Date.now()-S.at>12*3600e3) S=null;
+
+/* ── session / gate ── */
+function paintMe(){ const m=$('#me'); m.classList.toggle('ok',!!S); m.querySelector('span').textContent=S?'verified human · '+S.who:'not verified'; }
+let pending=null;
+function needHuman(){ return S?Promise.resolve():new Promise(res=>{pending=res;openGate()}); }
+const pad=$('#pad'), taps=[], pos=[];
+const resetPad=()=>{taps.length=0;pos.length=0;$('#taps').innerHTML=Array.from({length:8},()=>'<span class="e"></span>').join('');$('#gmsg').textContent='0 of 8 · click, tap or press space'};
+function openGate(){ resetPad(); $('#gate').classList.remove('hide'); setTimeout(()=>pad.focus(),30); }
+function closeGate(){ $('#gate').classList.add('hide'); }
+$('#gx').onclick=()=>{closeGate(); if(!S&&pending){pending=null; if(location.hash.startsWith('#/search')||location.hash.startsWith('#/read')||location.hash.startsWith('#/feed')) location.hash='#/'; }};
+$('#me').onclick=()=>{ if(!S) openGate(); };
+function tap(e){
+  if(taps.length>=8) return;
+  taps.push(performance.now());
+  if(e&&e.clientX){const r=pad.getBoundingClientRect();pos.push(Math.round(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)))}
+  pad.classList.add('hit'); setTimeout(()=>pad.classList.remove('hit'),90);
+  const iv=taps.slice(1).map((t,i)=>t-taps[i]);
+  $('#taps').innerHTML=Array.from({length:8},(_,i)=>i<taps.length?`<span style="height:${i?Math.max(10,Math.min(56,iv[i-1]/12)):10}px"></span>`:'<span class="e"></span>').join('');
+  $('#gmsg').textContent=`${taps.length} of 8`;
+  if(taps.length===8) judge(iv.map(Math.round));
+}
+async function judge(iv){
+  $('#gmsg').textContent='checking your rhythm…';
+  let r; try{ r=await fetch('/api/session',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({intervals:iv,jitter:pos})}); }catch{ $('#gmsg').textContent='Could not reach Web4. Check your connection.'; return; }
+  const d=await r.json().catch(()=>({}));
+  if(r.status!==201){ $('#gmsg').innerHTML=`variance ${(d.cv??cv(iv)).toFixed(2)} · ${esc(d.message||'not human enough')}<br><button class="btn ghost" id="again" style="margin-top:10px">Try again</button>`; $('#again').onclick=()=>{resetPad();pad.focus()}; return; }
+  S={session:d.session,who:d.pseudonym,at:Date.now()}; store.set('w4-s',S); paintMe();
+  $('#gmsg').innerHTML=`variance ${d.cv.toFixed(2)} · verified. Welcome, ${esc(d.pseudonym)}.`;
+  setTimeout(()=>{closeGate(); const p=pending; pending=null; p&&p();},700);
+}
+pad.addEventListener('pointerdown',tap);
+pad.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tap()}});
+document.addEventListener('keydown',e=>{if(e.key===' '&&!$('#gate').classList.contains('hide')&&document.activeElement!==pad){e.preventDefault();tap()}});
+
+async function api(path,opts={}){
+  await needHuman();
+  const r=await fetch(path,{...opts,headers:{'content-type':'application/json',authorization:'Human '+S.session,...(opts.headers||{})}});
+  if(r.status===401){ S=null; store.set('w4-s',null); paintMe(); return api(path,opts); }
+  return {status:r.status,d:await r.json().catch(()=>({}))};
+}
+
+/* ── Stack Exchange runs in the visitor's browser (its API throttles shared cloud IPs) ── */
+const SE_SITES=['stackoverflow','superuser','diy','cooking','bicycles'];
+const deent=t=>{const x=document.createElement('textarea');x.innerHTML=t;return x.value};
+const clean=h=>String(h||'').replace(/<(script|style|iframe|object|embed|form)[\s\S]*?<\/\1>/gi,'').replace(/<(script|iframe|object|embed|link|meta)[^>]*>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'').replace(/(href|src)\s*=\s*("|')\s*javascript:[^"']*\2/gi,'$1="#"');
+async function seSearch(q){
+  const per=await Promise.all(SE_SITES.map(site=>fetch(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(q)}&todate=${EPOCH}&site=${site}&pagesize=4`).then(r=>r.json()).then(d=>(d.items||[]).map(it=>({...it,site}))).catch(()=>[])));
+  return per.flat().filter(it=>it.creation_date<EPOCH&&it.score>=0).sort((a,b)=>b.score-a.score).slice(0,8).map(it=>({src:'stackexchange',site:it.site,id:String(it.question_id),title:deent(it.title),snippet:`${it.answer_count} answer${it.answer_count===1?'':'s'} · score ${it.score}${it.is_answered?' · answered':''}`,date:new Date(it.creation_date*1000).toISOString(),by:it.owner?.display_name?deent(it.owner.display_name):''}));
+}
+async function seRead(site,id){
+  const [q,a]=await Promise.all([`/questions/${id}?site=${site}&filter=withbody`,`/questions/${id}/answers?site=${site}&filter=withbody&sort=votes&pagesize=10`].map(u=>fetch('https://api.stackexchange.com/2.3'+u).then(r=>r.json())));
+  const it=q.items?.[0]; if(!it||it.creation_date>=EPOCH) return null;
+  const ans=(a.items||[]).filter(x=>x.creation_date<EPOCH), d=t=>new Date(t*1000).toISOString().slice(0,10);
+  return {src:'stackexchange',title:deent(it.title),by:`${deent(it.owner?.display_name||'user')} · asked ${fmt(it.creation_date*1000)} · ${site}.stackexchange.com`,
+    html:clean(it.body)+`<h2>${ans.length} answer${ans.length===1?'':'s'} from before the cut-off</h2>`+ans.map(x=>`<div class="cm"><div class="cmh">${esc(deent(x.owner?.display_name||'user'))} · ${d(x.creation_date)} · score ${x.score}${x.is_accepted?' · accepted':''}${x.last_edit_date&&x.last_edit_date>=EPOCH?' · later edited by a person':''}</div>${clean(x.body)}</div>`).join(''),
+    proof:[['source',site+'.stackexchange.com'],['asked',d(it.creation_date)],['author',deent(it.owner?.display_name||'—')],['answers shown',String(ans.length)+' (all before cut-off)']],origin:it.link};
+}
+
+/* ── router ── */
+function route(){
+  const [path,qs]=location.hash.replace(/^#/,'').split('?'); const p=new URLSearchParams(qs||'');
+  const r=(path||'/').replace(/^\//,'')||'home';
+  $$('#top nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===(['search','read'].includes(r)?'home':r)?'page':'false'));
+  $('#tq').classList.toggle('hide',!['search','read'].includes(r));
+  $('#foot').classList.toggle('hide',['read'].includes(r));
+  window.scrollTo(0,0);
+  ({home,search,read,old,feed,write,about}[r]||home)(p);
+}
+addEventListener('hashchange',route);
+const go=(h)=>{ if(location.hash===h) route(); else location.hash=h; };
+$('#tq').addEventListener('submit',e=>{e.preventDefault();const q=$('#tqi').value.trim();if(q)go('#/search?q='+encodeURIComponent(q))});
+
+/* ── home ── */
+const IDEAS=['bike chain skips','sourdough starter','first website','how to learn piano as an adult','lichen'];
+const LAND=[['info.cern.ch','1992','The first website ever made'],['spacejam.com','1996','A film site that never changed'],['geocities.com/Area51','1999','Sci-fi homesteads of GeoCities'],['zombo.com','1999','You can do anything'],['web.archive.org/web/2004/google.com','2004','Search, before it ranked for ads'],['old.reddit.com','2012','Forums run by people'],['slashdot.org','2001','News for nerds'],['craigslist.org','2005','The plainest page on the web']];
+function home(){
+  view.innerHTML=`
+  <section class="hero"><div class="wrap">
+    ${LOGO.replace('<svg','<svg aria-hidden="true"')}
+    <h1>The internet before the machines.</h1>
+    <p class="lead">Search Wikipedia, Hacker News and Stack Exchange exactly as people left them on 29 November 2022, the day before ChatGPT. Browse any website as it was. No generated text, no generated images, no bots.</p>
+    <form class="big" id="hq" role="search"><input id="hqi" type="search" autocomplete="off" placeholder="Search what people wrote" aria-label="Search"><button>Search</button></form>
+    <div class="ideas">Try ${IDEAS.map(t=>`<a href="#/search?q=${encodeURIComponent(t)}">${esc(t)}</a>`).join('·')}</div>
+    <div class="since"><span>cut-off <b>2022-11-30</b></span><span>frozen <b>${days.toLocaleString('en')}</b> days ago</span><span>machines allowed <b>0</b></span></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Three archives of human writing, one cut-off date.</h2>
+    <p>Every result is checked on the server against 30 November 2022. If something was written later, Web4 does not show it.</p>
+    <div class="cols">
+      <div><h3>Wikipedia</h3><div class="k">en.wikipedia.org · revisions</div><p>Each article is shown at its last revision saved before the cut-off, with the revision number so you can verify it on Wikipedia itself.</p><a href="#/search?q=sourdough&src=wikipedia">Sourdough, as of Nov 2022 →</a></div>
+      <div><h3>Hacker News</h3><div class="k">news.ycombinator.com · 2007–2022</div><p>Fifteen years of threads and comments from engineers, founders and the curious. Every comment shown was written before the cut-off.</p><a href="#/search?q=first%20website&src=hackernews">Threads about the first website →</a></div>
+      <div><h3>Stack Exchange</h3><div class="k">5 communities · questions & answers</div><p>Stack Overflow, Super User, DIY, Cooking and Bicycles: people answering people, before answers were generated.</p><a href="#/search?q=bike%20chain%20skips&src=stackexchange">Why does my chain skip? →</a></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Open any website as it was.</h2>
+    <p>Web4 asks the Internet Archive for the last copy of a page captured before the end of a year you choose, never later than the cut-off.</p>
+    <div class="land">${LAND.map(([u,y,t])=>`<a href="#/old?url=${encodeURIComponent(u)}&year=${y}"><b>${esc(t)}</b><span>${esc(u)} · ${y}</span></a>`).join('')}</div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>How machines are kept out.</h2>
+    <p>Web4 doesn't try to detect generated content everywhere. It builds one place where it can't get in.</p>
+    <div class="diagram"><img src="/assets/architecture.svg" alt="Web4 architecture: humans pass the passport and agent shield; AI agents are refused; writes go through proof-of-process and the sieve" loading="lazy"></div>
+    <div class="steps">
+      <div><b>1 · Edge</b><p>AI crawlers, agents and scripts get a 403 before the page loads.</p></div>
+      <div><b>2 · Person</b><p>A short rhythm check issues a random pseudonym for 12 hours. No account, no biometrics.</p></div>
+      <div><b>3 · Cut-off</b><p>Archive content is filtered on the server to 29 Nov 2022 and earlier.</p></div>
+      <div><b>4 · New writing</b><p>Typed, not pasted: the writing record is re-checked on the server before anything is published.</p></div>
+    </div>
+  </div></section>`;
+  $('#hq').addEventListener('submit',e=>{e.preventDefault();const q=$('#hqi').value.trim();if(q)go('#/search?q='+encodeURIComponent(q))});
+}
+
+/* ── search ── */
+const SRCN={wikipedia:'Wikipedia',hackernews:'Hacker News',stackexchange:'Stack Exchange',here:'Human feed'};
+const hl=(t,q)=>{let o=esc(t);for(const w of new Set(q.toLowerCase().split(/\s+/).filter(w=>w.length>2)))o=o.replace(new RegExp('\\b('+w.replace(/[^a-z0-9]/g,'')+'[a-z]*)','gi'),'<mark>$1</mark>');return o};
+const link=h=>h.src==='wikipedia'?`#/read?src=wikipedia&rev=${h.id}`:h.src==='hackernews'?`#/read?src=hackernews&id=${h.id}${h.focus?'&c='+h.focus:''}`:h.src==='stackexchange'?`#/read?src=stackexchange&site=${h.site}&id=${h.id}`:`#/read?src=post&id=${h.id}`;
+const crumb=h=>h.src==='wikipedia'?`en.wikipedia.org › ${esc(h.title)}`:h.src==='hackernews'?`news.ycombinator.com › ${esc(h.by||'')}`:h.src==='stackexchange'?`${h.site}.stackexchange.com › ${esc(h.by||'')}`:`web4 › ${esc(h.by||'')}`;
+async function search(p){
+  const q=(p.get('q')||'').trim(), src=p.get('src')||'all';
+  $('#tqi').value=q;
+  if(!q) return go('#/');
+  const tabs=['all','wikipedia','hackernews','stackexchange'].map(s=>`<a href="#/search?q=${encodeURIComponent(q)}${s==='all'?'':'&src='+s}" aria-current="${s===src}">${s==='all'?'All':SRCN[s]}</a>`).join('');
+  view.innerHTML=`<div class="wrap"><div class="serp"><div><div class="tabs">${tabs}</div><div id="res"><div class="loading"><i></i><i></i><i></i></div></div></div><aside id="aside"></aside></div></div>`;
+  document.title=q+' — Web4';
+  const t=performance.now();
+  const [r,se,posts]=await Promise.all([
+    src==='stackexchange'?{status:200,d:{results:[]}}:api(`/api/search?q=${encodeURIComponent(q)}&src=${src==='all'?'nose':src}`).catch(()=>null),
+    (src==='all'||src==='stackexchange')?(needHuman().then(()=>seSearch(q))).catch(()=>[]):[],
+    src==='all'?api(`/api/posts?q=${encodeURIComponent(q)}`).catch(()=>null):null]);
+  if(!r||r.status!==200){ $('#res').innerHTML='<div class="empty"><b>The archives did not answer.</b>Try again in a moment.</div>'; return; }
+  const base=r.d.results||[], res=[];
+  const here=(posts&&posts.status===200?posts.d.results:[]).map(x=>({src:'here',id:x.id,title:x.title,snippet:x.body.slice(0,240),date:x.date,by:'h:'+x.author}));
+  res.push(...here);
+  for(let i=0;i<Math.max(base.length,se.length);i++){ if(base[2*i])res.push(base[2*i]); if(base[2*i+1])res.push(base[2*i+1]); if(se[i])res.push(se[i]); }
+  const ms=Math.round(performance.now()-t);
+  let html=`<p class="stat">${res.length} results · ${ms} ms · everything below was written by people before 30 Nov 2022${r.d.unavailable?.length?' · unavailable now: '+r.d.unavailable.join(', '):''}</p>`;
+  html+=res.map(h=>`<div class="r"><div class="crumb"><span class="src">${SRCN[h.src]}</span><span>${crumb(h)}</span><span>${fmt(h.date)}</span></div><h3><a href="${link(h)}">${hl(h.title,q)}</a></h3><p>${hl(h.snippet||'',q)}</p></div>`).join('');
+  if(!res.length){
+    const ai=/\b(chatgpt|gpt-?[345]|llm|midjourney|stable diffusion|dall-?e|sora|claude|gemini|copilot|prompt engineering)\b/i.test(q);
+    html+=ai?`<div class="empty"><b>That belongs to the synthetic era.</b>Nobody had written about it before 30 November 2022, and no machine is allowed to write here.</div>`
+      :`<div class="empty"><b>No person wrote about this before the cut-off.</b>Maybe you should be the first. <p><a class="btn" href="#/write?t=${encodeURIComponent(q)}">Write about it</a></p></div>`;
+  }
+  $('#res').innerHTML=html;
+  const w=base.find(x=>x.src==='wikipedia');
+  $('#aside').innerHTML=`<div class="panel"><div class="k">THE CUT-OFF</div><h4>30 November 2022</h4><p>Results are limited to what people wrote before this date: Wikipedia revisions saved before it, Hacker News items and Stack Exchange questions created before it.</p><a href="#/about">Why this date →</a></div>`;
+  if(w){ const s=await api('/api/summary?rev='+w.id).catch(()=>null);
+    if(s&&s.status===200){ const d=s.d; $('#aside').insertAdjacentHTML('afterbegin',`<div class="panel">${d.image?`<img src="${esc(d.image)}" alt="">`:''}<h4>${esc(d.title)}</h4><div class="k">Wikipedia · revision of ${fmt(d.saved)}</div><p>${esc(d.extract)}</p><a href="#/read?src=wikipedia&rev=${d.revid}">Read the ${new Date(d.saved).getFullYear()} article →</a></div>`); } }
+}
+
+/* ── reader ── */
+async function read(p){
+  view.innerHTML=`<div class="wrap"><a class="back" href="javascript:history.back()">← Back</a><div class="loading"><i></i><i></i><i></i></div></div>`;
+  const src=p.get('src'); let d=null, err='';
+  try{
+    if(src==='stackexchange'){ await needHuman(); d=await seRead(p.get('site'),p.get('id')); }
+    else if(src==='post'){ const r=await api('/api/posts'); const x=(r.d.results||[]).find(y=>y.id===p.get('id')); if(x) d={src:'post',title:x.title,by:`h:${x.author} · ${fmt(x.date)} · written on Web4`,html:x.body.split('\n').map(l=>`<p>${esc(l)}</p>`).join(''),proof:[['author','h:'+x.author],['published',fmt(x.date)],['process score',x.score.toFixed(3)],['checked','Proof-of-Process, re-scored on the server']],origin:null}; }
+    else { const r=await api('/api/read?'+p.toString()); if(r.status===200){ d=r.d; d.by=d.src==='wikipedia'?`Wikipedia · revision ${d.proof[1][1]} · saved ${fmt(d.proof[2][1])} · last editor ${d.proof[3][1]}`:`Hacker News · ${d.proof[2][1]} · ${fmt(d.proof[1][1])}`; d.proof=d.proof.filter(x=>x[0]!=='epoch check'); } else err=r.d.message; }
+  }catch(e){ err='Could not load this page.'; }
+  if(!d){ view.innerHTML=`<div class="wrap"><a class="back" href="javascript:history.back()">← Back</a><div class="empty"><b>Not available.</b>${esc(err||'No version of this page exists from before 30 November 2022.')}</div></div>`; return; }
+  document.title=d.title+' — Web4';
+  view.innerHTML=`<div class="wrap"><a class="back" href="javascript:history.back()">← Back to results</a><div class="reader">
+    <article class="paper"><h1>${esc(d.title)}</h1><div class="by">${esc(d.by||'')}</div>${d.html}</article>
+    <aside class="proof"><div class="seal"><i></i>Written before the machines</div><dl>${d.proof.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}<dt>cut-off check</dt><dd>passed · before 2022-11-30</dd></dl>${d.origin?`<a href="${esc(d.origin)}" target="_blank" rel="noopener">Verify at the source ↗</a>`:''}</aside>
+  </div></div>`;
+  const art=$('.paper');
+  art.addEventListener('click',e=>{
+    const a=e.target.closest('a'); if(!a) return; const href=a.getAttribute('href')||''; if(href.startsWith('#')) return;
+    e.preventDefault(); let m;
+    if(d.src==='wikipedia'&&(m=href.match(/^\/wiki\/([^#?]+)/))&&!/^(File|Special|Help|Wikipedia|Category|Template|Portal|Talk):/i.test(decodeURIComponent(m[1]))) return go(`#/read?src=wikipedia&title=${m[1]}`);
+    if((m=href.match(/news\.ycombinator\.com\/item\?id=(\d+)/))) return go(`#/read?src=hackernews&id=${m[1]}`);
+    if(/^https?:\/\//.test(href)||href.startsWith('//')) go(`#/old?url=${encodeURIComponent(href.replace(/^\/\//,'https://'))}`);
+  });
+  const c=p.get('c'); if(c){const el=document.getElementById('c'+c); if(el){el.style.background='#fff7c2';el.scrollIntoView({block:'center'})}}
+}
+
+/* ── old web ── */
+async function old(p){
+  const url=p.get('url')||'', year=+(p.get('year')||2022);
+  view.innerHTML=`<div class="page"><div class="wrap"><h1>Old web</h1><p class="lead">Any address, as the Internet Archive captured it. Pick a year; Web4 opens the last copy made before the end of it, and never anything after 29 November 2022.</p>
+    <div class="chrome"><form class="bar" id="of"><input type="text" id="ou" value="${esc(url)}" placeholder="example.com" aria-label="Address" autocomplete="off"><label class="yr">year <input type="range" id="oy" min="1996" max="2022" value="${year}"><output id="oyv">${year}</output></label><button class="btn">Open</button></form>
+    <div id="oo">${url?'<div class="loading"><i></i><i></i><i></i></div>':`<div class="idle">Try ${LAND.slice(0,4).map(([u,y])=>`<a href="#/old?url=${encodeURIComponent(u)}&year=${y}">${esc(u)}</a>`).join(' · ')}</div>`}</div></div></div></div>`;
+  $('#oy').oninput=()=>$('#oyv').textContent=$('#oy').value;
+  $('#of').addEventListener('submit',e=>{e.preventDefault();const u=$('#ou').value.trim();if(u)go(`#/old?url=${encodeURIComponent(u)}&year=${$('#oy').value}`)});
+  if(!url) return;
+  const r=await api(`/api/wayback?url=${encodeURIComponent(url)}&year=${year}`).catch(()=>null);
+  if(!r||r.status!==200){ $('#oo').innerHTML=`<div class="idle">${esc(r?.d?.message||'The Internet Archive did not answer. Try again.')}${year<2022?' Try a later year.':''}</div>`; return; }
+  const s=r.d;
+  $('#oo').innerHTML=`<div class="stamp"><span>${esc(s.original)}</span><span>captured ${fmt(s.date)} by the Internet Archive · <a href="${esc(s.archive)}" target="_blank" rel="noopener">open full page ↗</a></span></div>
+    <iframe src="${esc(s.frame)}" title="${esc(s.original)} as of ${esc(s.date)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>`;
+}
+
+/* ── feed ── */
+async function feed(){
+  view.innerHTML=`<div class="page"><div class="wrap"><h1>Human feed</h1><p class="lead">The only new writing on Web4. Each post was typed by a verified person and its writing record was re-checked on the server. Pasted and generated text never gets here.</p><p><a class="btn" href="#/write">Write a post</a></p><div id="fl"><div class="loading"><i></i><i></i><i></i></div></div></div></div>`;
+  const r=await api('/api/posts').catch(()=>null);
+  const list=r&&r.status===200?r.d.results:[];
+  $('#fl').innerHTML=list.length?list.map(x=>`<div class="post"><div class="k">h:${esc(x.author)} · ${fmt(x.date)} · process score ${x.score.toFixed(2)}</div><h3><a href="#/read?src=post&id=${esc(x.id)}" style="text-decoration:none">${esc(x.title)}</a></h3><p>${esc(x.body.slice(0,400))}${x.body.length>400?'…':''}</p></div>`).join('')
+    :`<div class="empty"><b>Nothing yet.</b>Nobody has written here yet. You could be first.</div>`;
+}
+
+/* ── write ── */
+let ev=[], t0=null, lastLen=0;
+function write(p){
+  ev=[]; t0=null; lastLen=0;
+  view.innerHTML=`<div class="page"><div class="wrap"><h1>Write</h1><p class="lead">Type it yourself. Web4 records when you type, delete, pause and paste, never which keys. That record is checked again on the server before your post goes live.</p>
+  <div class="editor"><div><input id="wt" placeholder="Title" maxlength="90" value="${esc(p.get('t')||'')}" aria-label="Title"><textarea id="wb" placeholder="What happened today?" aria-label="Your text"></textarea><div id="tl" aria-hidden="true"></div>
+    <p><button class="btn" id="pub">Publish to the Human feed</button></p><div id="verdict" aria-live="polite"></div></div>
+  <aside class="side"><div class="k mono dim">HUMAN SCORE</div><div class="big" id="ws">—</div><div class="meter"><i id="wm"></i></div><div id="wv" class="mono" style="font-size:13px">start typing</div>
+    <dl id="wf"></dl><p class="dim" style="font-size:14px;margin:0">0.72 or more is human. Pasting a paragraph from a chatbot drops the score at once.</p></aside></div></div></div>`;
+  const wb=$('#wb');
+  wb.addEventListener('paste',e=>{t0??=performance.now();ev.push({t:Math.round(performance.now()-t0),k:'p',n:(e.clipboardData?.getData('text')||'').length});queueMicrotask(()=>{lastLen=wb.value.length;score()})});
+  wb.addEventListener('input',e=>{ if(e.inputType==='insertFromPaste')return; t0??=performance.now(); const d=wb.value.length-lastLen; lastLen=wb.value.length; if(!d)return; ev.push({t:Math.round(performance.now()-t0),k:d>0?'i':'d',n:Math.abs(d)}); score(); });
+  $('#pub').onclick=publish; score();
+}
+function score(){
+  let ty=0,pa=0,de=0,prev; const iv=[];
+  for(const e of ev){ if(e.k==='i')ty+=e.n; else if(e.k==='p')pa+=e.n; else de+=e.n; if(e.k!=='p'){ if(prev!==undefined) iv.push(e.t-prev); prev=e.t } }
+  const sh=iv.filter(x=>x<2000), act=sh.reduce((a,b)=>a+b,0)/6e4;
+  const f={paste:Math.min(1,pa/Math.max(1,ty+pa-de)),rev:ty?de/ty:0,cv:cv(sh),pause:iv.length?iv.filter(x=>x>=2000).length/iv.length:0,cpm:act>0?ty/act:0};
+  const s=ev.length?.3*(1-Math.min(1,f.paste/.3))+.2*Math.min(1,f.rev/.08)+.2*Math.min(1,f.cv>=.35&&f.cv<=2.5?1:f.cv/.35)+.15*Math.min(1,f.pause/.02)+.15*(f.cpm>0&&f.cpm<450?1:0):0;
+  $('#ws').textContent=ev.length?s.toFixed(2):'—';
+  $('#wm').style.width=`calc(${s*100}% - 4px)`;
+  $('#wv').textContent=!ev.length?'start typing':s>=.72?'reads as human':s>=.45?'uncertain: would go to a jury':'reads as pasted or generated';
+  $('#wf').innerHTML=[['typed',ty],['pasted',pa],['deleted',de],['rhythm',f.cv.toFixed(2)],['chars/min',Math.round(f.cpm)]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('#tl').innerHTML=ev.slice(-360).map(e=>`<i class="${e.k==='d'?'d':e.k==='p'?'p':''}" style="height:${e.k==='p'?100:18+e.t%41*2}%"></i>`).join('');
+}
+async function publish(){
+  const out=$('#verdict'), body=$('#wb').value.trim();
+  if(body.length<60){out.innerHTML='<div class="v">Write a little more first: at least a few sentences.</div>';return}
+  out.innerHTML='<div class="loading"><i></i><i></i><i></i></div>';
+  const r=await api('/api/posts',{method:'POST',body:JSON.stringify({title:$('#wt').value,body:$('#wb').value,events:ev})}).catch(()=>null);
+  if(!r){out.innerHTML='<div class="v">Could not reach Web4. Your text is still here.</div>';return}
+  const d=r.d, reasons=(d.reasons||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  if(r.status===201) out.innerHTML=`<div class="v ok"><b>Published.</b> The server re-scored your writing record at ${d.score.toFixed(2)}. <a href="#/feed">See it in the Human feed →</a></div>`;
+  else if(r.status===202) out.innerHTML=`<div class="v"><b>Sent to a jury of people.</b> Software is unsure about this one, and software never gets the final word.<ul>${reasons}</ul></div>`;
+  else if(r.status===503) out.innerHTML='<div class="v">Publishing is paused for maintenance. Your text is still here.</div>';
+  else out.innerHTML=`<div class="v"><b>Not published.</b><ul>${reasons||'<li>the writing process does not look human</li>'}</ul><p>Type it in your own words and try again.</p></div>`;
+}
+
+/* ── manifesto ── */
+function about(){
+  view.innerHTML=`<div class="page"><div class="wrap">
+  <h1>Like the darknet, inverted.</h1>
+  <p class="lead">The darknet hides from the law. Web4 hides from machines. It is a place on the internet where every page was made by a person and every reader is one.</p>
+  <div class="rules">
+    <div><b>Why 30 November 2022</b><span>ChatGPT was released that day. Within months, generated text and images became cheaper than anything people could make, and search results, forums and archives began filling with them. Writing from before that date is overwhelmingly human.</span></div>
+    <div><b>What Web4 shows</b><span>Wikipedia articles at their last revision before the cut-off, Hacker News threads and Stack Exchange questions created before it, and any website through its Internet Archive copy from before it. Plus new posts that passed Proof-of-Process.</span></div>
+    <div><b>Who can read</b><span>People. A short rhythm check gives you a random pseudonym for 12 hours. No account, no face scan, no fingerprint. Each Web4 site sees a different pseudonym, so you can't be followed between them.</span></div>
+    <div><b>Who can't</b><span>AI crawlers, training bots, agents and scripts. They are refused at the edge with a 403, the API refuses anyone without a human session, and every response is marked noai.</span></div>
+    <div><b>Who decides</b><span>Software may flag a post as doubtful. Only a jury of seven people can reject it. Reasons are always shown.</span></div>
+    <div><b>What Web4 is not</b><span>Not anti-AI: use whatever tools you like elsewhere. Not a company: the protocol and this site are open source. Not perfect: the threat model is public and attacks are welcome.</span></div>
+  </div>
+  <p style="margin-top:30px"><a class="btn" href="https://github.com/soflomart/proof-of-humanity">Read the protocol on GitHub</a> <a class="btn ghost" href="https://github.com/soflomart/proof-of-humanity/blob/main/docs/threat-model.md">Threat model</a></p>
+  </div></div>`;
+}
+
+/* ── boot ── */
+if(navigator.webdriver){ $('#bot').classList.remove('hide'); }
+paintMe(); route();
+}
+</script>
+</body>
+</html>

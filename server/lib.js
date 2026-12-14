@@ -162,14 +162,61 @@ export async function searchSE(q, limit = 4, key) {
   }));
 }
 
-export async function wayback(url) {
+export async function wayback(url, year, prefix = false) {
   const clean = String(url).trim().replace(/^https?:\/\//i, '');
   if (!clean || clean.length > 300) return null;
-  const d = await getJSON(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(clean)}&to=${EPOCH_WAYBACK}&limit=-1&output=json&fl=timestamp,original&filter=statuscode:200`);
+  const y = Number(year);
+  const to = y >= 1996 && y < 2022 ? `${y}1231235959` : EPOCH_WAYBACK;
+  const d = await getJSON(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(clean)}&to=${to}&limit=-1&output=json&fl=timestamp,original&filter=statuscode:200${prefix ? '&matchType=prefix' : ''}`);
   const row = Array.isArray(d) && d.length > 1 ? d[d.length - 1] : null;
   if (!row) return null;
   const [ts, original] = row;
   return { ts, original, date: `${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}`, archive: `https://web.archive.org/web/${ts}/${original}`, frame: `https://web.archive.org/web/${ts}if_/${original}` };
+}
+
+/** Lead section of a pre-cut-off Wikipedia revision: first paragraph + first image. Small and fast. */
+export async function summaryWikipedia(revid) {
+  const d = await getJSON(`${wikiApi()}?action=parse&oldid=${encodeURIComponent(revid)}&section=0&prop=text&format=json&formatversion=2&disableeditsection=1&disablelimitreport=1`);
+  if (!d.parse) return null;
+  const r = await getJSON(`${wikiApi()}?action=query&prop=revisions&revids=${encodeURIComponent(revid)}&rvprop=ids|timestamp|user&format=json&formatversion=2`);
+  const p = r.query?.pages?.[0]; const rev = p?.revisions?.[0];
+  if (!rev || Date.parse(rev.timestamp) / 1000 >= EPOCH) return null;
+  const html = d.parse.text;
+  const paras = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => strip(m[1].replace(/<sup[\s\S]*?<\/sup>/g, ''))).filter((t) => t.length > 60);
+  const img = html.match(/<img[^>]+src="([^"]+)"[^>]*width="(\d+)"/);
+  return {
+    title: p.title, extract: (paras[0] || '').slice(0, 600), image: img && +img[2] >= 80 ? (img[1].startsWith('//') ? 'https:' + img[1] : img[1]) : null,
+    revid: rev.revid, saved: rev.timestamp, origin: `https://en.wikipedia.org/w/index.php?oldid=${rev.revid}`,
+  };
+}
+
+/**
+ * Where to show a result *as the original page*, never newer than the cut-off.
+ * 1. the last Internet Archive capture before the cut-off (the page exactly as people saw it then);
+ * 2. Wikipedia only: the live permanent link to the pre-cut-off revision (framable);
+ * 3. otherwise: null → the client falls back to its reader view.
+ */
+export async function openOriginal(src, p) {
+  if (src === 'wikipedia') {
+    const title = String(p.title || '').replace(/ /g, '_');
+    const snap = title ? await wayback(`en.wikipedia.org/wiki/${title}`).catch(() => null) : null;
+    if (snap) return { mode: 'archive', ...snap };
+    let rev = p.rev;
+    if (!rev && title) rev = (await lastRevBefore('en', title))?.revid;
+    if (!rev) return null;
+    const url = `https://en.wikipedia.org/w/index.php?oldid=${encodeURIComponent(rev)}`;
+    return { mode: 'revision', original: url, frame: url, archive: url, date: null };
+  }
+  if (src === 'hackernews') {
+    const snap = await wayback(`news.ycombinator.com/item?id=${encodeURIComponent(p.id)}`).catch(() => null);
+    return snap ? { mode: 'archive', ...snap } : null;
+  }
+  if (src === 'stackexchange') {
+    const host = p.site === 'stackoverflow' ? 'stackoverflow.com' : p.site === 'superuser' ? 'superuser.com' : `${p.site}.stackexchange.com`;
+    const snap = await wayback(`${host}/questions/${encodeURIComponent(p.id)}/`, undefined, true).catch(() => null);
+    return snap ? { mode: 'archive', ...snap } : null;
+  }
+  return null;
 }
 
 /* ───────────── readers ───────────── */
