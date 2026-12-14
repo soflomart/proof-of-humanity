@@ -18,7 +18,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (hit) return hit;
 
   const t0 = Date.now();
-  const want = (s) => src === 'all' || src === s;
+  const want = (s) => src === 'all' || src === s || (src === 'nose' && s !== 'stackexchange');
   const tasks = [
     want('wikipedia') ? searchWikipedia(q, lang) : [],
     want('hackernews') ? searchHN(q) : [],
@@ -28,7 +28,8 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const lists = settled.map((s) => (s.status === 'fulfilled' ? s.value : []));
   const errors = settled.flatMap((s, i) => (s.status === 'rejected' ? [['wikipedia', 'hackernews', 'stackexchange'][i]] : []));
 
-  // interleave: 1 wiki, 1 hn, 1 se, … so no single source dominates
+  // interleave: 1 wiki, 1 hn, (1 se) … so no single source dominates.
+  // The web client asks for src=nose and fetches Stack Exchange itself: its API throttles shared cloud IPs.
   const results = [];
   for (let i = 0; results.length < 30 && lists.some((l) => l[i]); i++) for (const l of lists) if (l[i]) results.push(l[i]);
 

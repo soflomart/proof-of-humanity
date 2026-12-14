@@ -326,6 +326,23 @@ function show(v){
 $$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 $('#home').onclick=()=>{$('#q').value='';$('#results').innerHTML='';$('#hero').classList.remove('top');show('search')};
 
+/* ── Stack Exchange runs from the visitor's browser (its API throttles shared cloud IPs) ── */
+const EPOCH=1669766400, SE_SITES=['stackoverflow','superuser','diy','cooking','bicycles'];
+const deent=t=>{const x=document.createElement('textarea');x.innerHTML=t;return x.value};
+const clean=h=>String(h||'').replace(/<(script|style|iframe|object|embed|form)[\s\S]*?<\/\1>/gi,'').replace(/<(script|iframe|object|embed|link|meta)[^>]*>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'').replace(/(href|src)\s*=\s*("|')\s*javascript:[^"']*\2/gi,'$1="#"');
+async function seSearch(q){
+  const per=await Promise.all(SE_SITES.map(site=>fetch(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(q)}&todate=${EPOCH}&site=${site}&pagesize=4`).then(r=>r.json()).then(d=>(d.items||[]).map(it=>({...it,site}))).catch(()=>[])));
+  return per.flat().filter(it=>it.creation_date<EPOCH&&it.score>=0).sort((a,b)=>b.score-a.score).slice(0,8).map(it=>({src:'stackexchange',site:it.site,id:String(it.question_id),title:deent(it.title),snippet:`${it.answer_count} answers · score ${it.score}`,date:new Date(it.creation_date*1000).toISOString(),by:it.owner?.display_name?deent(it.owner.display_name):'',origin:it.link}));
+}
+async function seRead(site,id){
+  const [q,a]=await Promise.all([`/questions/${id}?site=${site}&filter=withbody`,`/questions/${id}/answers?site=${site}&filter=withbody&sort=votes&pagesize=10`].map(u=>fetch('https://api.stackexchange.com/2.3'+u).then(r=>r.json())));
+  const it=q.items?.[0]; if(!it||it.creation_date>=EPOCH) return null;
+  const ans=(a.items||[]).filter(x=>x.creation_date<EPOCH), d=t=>new Date(t*1000).toISOString().slice(0,10);
+  return {src:'stackexchange',title:deent(it.title),bar:site+'.stackexchange',
+    html:clean(it.body)+`<h3>${ans.length} answers written before 2022-11-30</h3>`+ans.map(x=>`<div class="cm"><div class="cmh">${esc(deent(x.owner?.display_name||'user'))} · ${d(x.creation_date)} · score ${x.score}${x.is_accepted?' · accepted':''}</div>${clean(x.body)}</div>`).join(''),
+    proof:[['source',site+'.stackexchange'],['asked',d(it.creation_date)],['author',deent(it.owner?.display_name||'—')],['answers shown',String(ans.length)],['epoch check','question and answers before 2022-11-30 ✓']],origin:it.link};
+}
+
 /* ── search ── */
 const SRC={wikipedia:'wikipedia',hackernews:'hacker news',stackexchange:'stack exchange',here:'written here'};
 const hl=(text,q)=>{let out=esc(text);for(const w of new Set(q.toLowerCase().split(/\s+/).filter(w=>w.length>2))) out=out.replace(new RegExp('('+w.replace(/[^\p{L}\p{N}]/gu,'')+'[\\p{L}]*)','giu'),'<mark>$1</mark>');return out};
@@ -339,9 +356,12 @@ async function run(){
   if(S.offline){
     results=SAMPLE.filter(([a,b])=>(a+' '+b).toLowerCase().split(/\W+/).some(w=>q.toLowerCase().split(/\s+/).includes(w))).map(([title,snippet,date])=>({src:'wikipedia',title,snippet,date,sample:1}));
   } else {
-    const [r,p]=await Promise.all([api(`/api/search?q=${encodeURIComponent(q)}&lang=${lang}&src=${src}`).catch(()=>null), src==='all'?api(`/api/posts?q=${encodeURIComponent(q)}`).catch(()=>null):null]);
+    const serverSrc=src==='stackexchange'?null:(src==='all'?'wikipedia,hackernews':src);
+    const [r,p,se]=await Promise.all([serverSrc?api(`/api/search?q=${encodeURIComponent(q)}&lang=${lang}&src=${src==='all'?'nose':src}`).catch(()=>null):{status:200,d:{results:[]}}, src==='all'?api(`/api/posts?q=${encodeURIComponent(q)}`).catch(()=>null):null, (src==='all'||src==='stackexchange')?seSearch(q).catch(()=>[]):[]]);
     if(!r||r.status!==200){$('#results').innerHTML='<div class="empty">The archives did not answer. Try again in a moment.</div>';return}
-    results=r.d.results; if(r.d.unavailable?.length) meta=` · unavailable now: ${r.d.unavailable.join(', ')}`;
+    const base=r.d.results; results=[];
+    for(let i=0;i<Math.max(base.length,se.length);i++){ if(base[2*i])results.push(base[2*i]); if(base[2*i+1])results.push(base[2*i+1]); if(se[i])results.push(se[i]); }
+    if(r.d.unavailable?.length) meta=` · unavailable now: ${r.d.unavailable.join(', ')}`;
     if(p&&p.status===200) here=p.d.results.map(x=>({src:'here',title:x.title,snippet:x.body.slice(0,220),date:x.date,by:'h:'+x.author,post:x}));
   }
   last=[...here,...results];
@@ -365,7 +385,8 @@ $$('input[name=src]').forEach(r=>r.onchange=run);
 /* ── reader ── */
 function open(h){
   if(h.sample||h.src==='here') return reader({title:h.title,html:(h.post?.body||h.snippet).split('\n').map(p=>`<p>${esc(p)}</p>`).join(''),proof:h.post?[['author',h.by],['process score',String(h.post.score)],['published',h.date.slice(0,10)],['checked','Proof-of-Process on the server ✓']]:[['note','sample page for the offline preview']],origin:null,bar:h.src==='here'?'written on Web4':'sample'});
-  const p=h.src==='wikipedia'?`src=wikipedia&lang=${h.lang}&rev=${h.id}`:h.src==='hackernews'?`src=hackernews&id=${h.id}`:`src=stackexchange&site=${h.site}&id=${h.id}`;
+  if(h.src==='stackexchange'){ show('read'); $('#v-read').innerHTML='<div class="loading"><i></i><i></i><i></i></div>'; return seRead(h.site,h.id).then(d=>d?reader(d):($('#v-read').innerHTML='<div class="empty">This question has no version from before 2022-11-30.</div>')).catch(()=>{$('#v-read').innerHTML='<div class="empty">Stack Exchange did not answer. Try again.</div>'}); }
+  const p=h.src==='wikipedia'?`src=wikipedia&lang=en&rev=${h.id}`:`src=hackernews&id=${h.id}`;
   load(p,h.focus);
 }
 async function load(params,focus){
@@ -406,7 +427,7 @@ async function openOld(u){
   if(!r||r.status!==200){$('#oldout').innerHTML=`<div class="empty">${esc(r?.d?.message||'The Internet Archive did not answer. Try again.')}</div>`;return}
   const s=r.d;
   $('#oldout').innerHTML=`<div id="frame"><div class="bar"><span><b>${esc(s.original)}</b> · captured ${esc(s.date)}</span><a href="${esc(s.archive)}" target="_blank" rel="noopener" style="color:#000">open full page ↗</a></div>
-    <iframe src="${esc(s.frame)}" title="${esc(s.original)} as of ${esc(s.date)}" referrerpolicy="no-referrer" sandbox="allow-same-origin allow-popups"></iframe></div>
+    <iframe src="${esc(s.frame)}" title="${esc(s.original)} as of ${esc(s.date)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe></div>
     <p class="dim" style="font-size:13px">Copy kept by the Internet Archive. Links inside may lead to other captures; Web4 only guarantees the page you opened.</p>`;
 }
 $('#of').addEventListener('submit',e=>{e.preventDefault();openOld($('#ou').value)});
