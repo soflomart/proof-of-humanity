@@ -193,8 +193,11 @@ body.full{overflow:hidden}
 .vbar .seal{background:#fff;color:#000;padding:3px 8px;font-weight:700}
 .vbar a{color:#fff}.vbar .sp{flex:1}
 .vbar .u{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44ch}
-.vframe{width:100%;height:calc(100vh - 64px - 47px);border:0;display:block;background:#fff}
-@media(max-width:820px){.vframe{height:calc(100vh - 118px - 60px)}.vbar{padding:8px 12px}}
+.vwrap{position:relative;height:calc(100vh - 64px - 47px)}
+.vwrap .ld{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:13px var(--mono);color:var(--dim)}
+.vframe{position:relative;width:100%;height:100%;border:0;display:block;background:#fff;opacity:0;transition:opacity .2s}
+.vframe.on{opacity:1}
+@media(max-width:820px){.vwrap{height:calc(100vh - 118px - 60px)}.vbar{padding:8px 12px}}
 
 /* old web */
 .chrome{border:2px solid #fff;margin:18px 0 40px}
@@ -414,7 +417,8 @@ async function viewer(p){
   if(!o||o.mode==='reader'){ location.replace(reader); return; }
   const when=o.mode==='archive'?`captured ${fmt(o.date)} · Internet Archive`:`Wikipedia revision ${esc((o.original.match(/oldid=(\d+)/)||[])[1]||'')} · saved before the cut-off`;
   view.innerHTML=`<div class="vbar"><a href="${back}">← Back</a><span class="seal">BEFORE THE MACHINES</span><span>${when}</span><span class="u">${esc(o.original)}</span><span class="sp"></span><a href="${reader}">reader view</a><a href="${esc(o.archive)}" target="_blank" rel="noopener">open in new tab ↗</a></div>
-    <iframe class="vframe" src="${esc(o.frame)}" title="${esc(o.original)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe>`;
+    <div class="vwrap"><div class="ld"><div><div class="loading"><i></i><i></i><i></i></div>loading the ${o.mode==='archive'?esc(fmt(o.date))+' copy from the Internet Archive':'pre-cut-off revision'}…<br>old pages can take a few seconds</div></div>
+    <iframe class="vframe" src="${esc(o.frame)}" title="${esc(o.original)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms" onload="this.classList.add('on')"></iframe></div>`;
 }
 
 /* ── reader ── */

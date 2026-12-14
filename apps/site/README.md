@@ -9,7 +9,7 @@ The internet as people wrote it, frozen at **30 November 2022**.
 | **Gate** | 8 taps; rhythm variance + tap jitter scored on the server → Human Session (HMAC, 12 h). `navigator.webdriver` → 403. | `functions/api/session.js` |
 | **Agent Shield** | 27 AI crawlers/agents + automation clients get **403 at the edge**; `/api/*` without a session → 401; every response `X-Robots-Tag: noai`. | `functions/_middleware.js` |
 | **Search** | Real archives, all filtered to items created before the cut-off: English **Wikipedia** (search, then the last revision saved before 2022-11-30), **Hacker News** (stories + comments, `created_at < epoch`), **Stack Exchange** (5 sites, `todate=epoch`). Interleaved, no ads, same for everyone. | `functions/api/search.js` + browser (Stack Exchange) |
-| **Reader** | Full Wikipedia article *as of its pre-cut-off revision*, full HN threads (every comment before the cut-off), SE questions + pre-cut-off answers, with a proof panel and a link to verify at the source. | `functions/api/read.js` |
+| **Original page** | Every result opens **as the original page**: the last Internet Archive capture before the cut-off (Wikipedia in its 2022 skin, the HN thread, the SE question), or for Wikipedia the permanent link to the pre-cut-off revision. A clean reader view is the fallback. | `functions/api/open.js`, `functions/api/read.js` |
 | **Old web** | Any address → the last Internet Archive capture made before 2022-11-30, embedded. | `functions/api/wayback.js` |
 | **Write** | Proof-of-Process recorded in the browser, **re-scored on the server**, admitted posts stored in Cloudflare KV and returned in everyone's search. | `functions/api/posts.js` |
 
