@@ -17,7 +17,7 @@
 [![Biometrics stored](https://img.shields.io/badge/biometrics_stored-none-000?style=flat-square&labelColor=fff)](docs/privacy.md)
 [![PRs](https://img.shields.io/badge/PRs-human--written_only-000?style=flat-square&labelColor=fff)](CONTRIBUTING.md)
 
-**[Manifesto](MANIFESTO.md)** · **[Walkthrough](docs/walkthrough.md)** · **[Architecture](docs/architecture.md)** · **[RFCs](specs)** · **[API](docs/api.md)** · **[Threat model](docs/threat-model.md)** · **[Roadmap](ROADMAP.md)**
+**[🌐 Live site](apps/site)** · **[Manifesto](MANIFESTO.md)** · **[Walkthrough](docs/walkthrough.md)** · **[Architecture](docs/architecture.md)** · **[RFCs](specs)** · **[API](docs/api.md)** · **[Threat model](docs/threat-model.md)** · **[Roadmap](ROADMAP.md)**
 
 </div>
 
@@ -241,6 +241,7 @@ proof-of-humanity/
 │   ├── search/        HumanSearch (BM25 × trust)
 │   ├── gateway/       Agent Shield · Human Sessions · REST API
 │   └── cli/           `poh` command line
+├── apps/site/         the Web4 front door: human gate, HumanSearch, reader with proofs, write (Cloudflare Pages)
 ├── apps/web/          landing page + live Proof-of-Process writer
 ├── extensions/        Human Lens browser extension (MV3)
 ├── specs/             RFC-0001 … RFC-0006

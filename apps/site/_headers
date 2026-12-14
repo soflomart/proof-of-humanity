@@ -1,0 +1,6 @@
+/*
+  X-Robots-Tag: noai, noimageai, noindex
+  X-Web4-Protocol: web4/0.4
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
