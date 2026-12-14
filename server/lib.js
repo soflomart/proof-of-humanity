@@ -1,0 +1,254 @@
+/**
+ * Web4 edge runtime — shared by the Cloudflare Pages Functions in /functions.
+ * Pure Web-platform JavaScript (fetch, WebCrypto): runs on Workers and on Node 22.
+ *
+ * The rule of this network: nothing written after the synthetic-era epoch
+ * (2022-11-30T00:00:00Z) is served from the open web. Only content that a
+ * human proved they wrote *here* is newer than that.
+ */
+export const EPOCH = Date.UTC(2022, 10, 30) / 1000; // unix seconds
+export const EPOCH_ISO = '2022-11-29T23:59:59Z';
+export const EPOCH_WAYBACK = '20221129235959';
+export const UA = 'Web4-ProofOfHumanity/0.4 (+https://github.com/soflomart/proof-of-humanity; human-only archive gateway)';
+
+/* ───────────── agent shield ───────────── */
+export const AI_AGENTS = ['gptbot', 'chatgpt-user', 'oai-searchbot', 'claudebot', 'claude-web', 'claude-user', 'anthropic-ai',
+  'ccbot', 'google-extended', 'googleother', 'perplexitybot', 'perplexity-user', 'bytespider', 'amazonbot', 'applebot-extended',
+  'meta-externalagent', 'facebookbot', 'diffbot', 'cohere-ai', 'youbot', 'mistralai-user', 'ai2bot', 'omgili', 'imagesiftbot',
+  'timpibot', 'petalbot', 'scrapy'];
+const AUTOMATION = ['headlesschrome', 'phantomjs', 'puppeteer', 'playwright', 'selenium', 'python-requests', 'python-urllib',
+  'aiohttp', 'httpx', 'go-http-client', 'curl/', 'wget/', 'node-fetch', 'axios/', 'okhttp', 'libwww-perl', 'java/'];
+
+export function inspect(headers) {
+  const ua = (headers.get('user-agent') || '').toLowerCase();
+  if (!ua) return { allowed: false, reason: 'missing user-agent' };
+  const ai = AI_AGENTS.find((a) => ua.includes(a));
+  if (ai) return { allowed: false, reason: `AI agent "${ai}" is not permitted on Web4` };
+  const auto = AUTOMATION.find((a) => ua.includes(a));
+  if (auto) return { allowed: false, reason: `automation client "${auto.replace('/', '')}" is not permitted on Web4` };
+  if (headers.has('x-web4-agent')) return { allowed: false, reason: 'self-declared agent' };
+  return { allowed: true };
+}
+
+export const json = (body, status = 200, extra = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra } });
+
+/* ───────────── liveness + human sessions ───────────── */
+function cv(xs) {
+  if (xs.length < 2) return 0;
+  const m = xs.reduce((a, b) => a + b, 0) / xs.length;
+  return m ? Math.sqrt(xs.reduce((a, b) => a + (b - m) ** 2, 0) / xs.length) / m : 0;
+}
+/** Same rules as packages/passport/src/liveness.ts, tuned for an 8-tap rhythm. */
+export function motorScore(intervals, jitter) {
+  if (!Array.isArray(intervals) || intervals.length !== 7 || intervals.some((x) => typeof x !== 'number' || !isFinite(x))) return { score: 0, cv: 0 };
+  const mean = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+  const c = cv(intervals);
+  let s = 0;
+  if (mean >= 60 && mean <= 1600) s += 0.4;
+  if (c >= 0.03 && c <= 1.2) s += 0.4;
+  if (Array.isArray(jitter) && jitter.length > 3) { if (cv(jitter) > 0.1) s += 0.2; } else s += 0.2;
+  return { score: Math.round(s * 100) / 100, cv: c };
+}
+
+const enc = new TextEncoder();
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export async function sha256hex(s) {
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function hmac(secret, data) {
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64u(await crypto.subtle.sign('HMAC', key, enc.encode(data)));
+}
+const secretOf = (env) => env.SESSION_SECRET || 'web4-reference-secret-set-SESSION_SECRET-in-production';
+
+export async function mintSession(env, sub) {
+  const body = b64u(enc.encode(JSON.stringify({ sub, exp: Date.now() + 12 * 3600e3 })));
+  return body + '.' + (await hmac(secretOf(env), body));
+}
+export async function verifySession(env, request) {
+  const tok = (request.headers.get('authorization') || '').replace(/^Human\s+/i, '');
+  const [body, mac] = tok.split('.');
+  if (!body || !mac || (await hmac(secretOf(env), body)) !== mac) return null;
+  try {
+    const c = JSON.parse(atob(body.replace(/-/g, '+').replace(/_/g, '/')));
+    return c.exp > Date.now() ? c : null;
+  } catch { return null; }
+}
+
+/* ───────────── sanitising third-party HTML ───────────── */
+export function sanitize(html) {
+  return String(html || '')
+    .replace(/<(script|style|iframe|object|embed|form|noscript)[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(script|iframe|object|embed|link|meta)[^>]*>/gi, '')
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src)\s*=\s*("|')\s*javascript:[^"']*\2/gi, '$1="#"');
+}
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const strip = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/\s+/g, ' ').trim();
+
+async function getJSON(url, init = {}) {
+  const r = await fetch(url, { ...init, headers: { 'user-agent': UA, accept: 'application/json', ...(init.headers || {}) } });
+  if (!r.ok) throw new Error(`${new URL(url).host} ${r.status}`);
+  return r.json();
+}
+
+/* ───────────── sources ───────────── */
+const WIKI_LANGS = new Set(['en', 'ru', 'de', 'fr', 'es', 'it', 'pt', 'uk', 'pl', 'ja']);
+const wikiApi = (lang) => `https://${WIKI_LANGS.has(lang) ? lang : 'en'}.wikipedia.org/w/api.php`;
+
+async function lastRevBefore(lang, title) {
+  const u = `${wikiApi(lang)}?action=query&prop=revisions&titles=${encodeURIComponent(title)}&rvlimit=1&rvstart=${EPOCH_ISO}&rvdir=older&rvprop=ids|timestamp|user&format=json&formatversion=2&redirects=1`;
+  const d = await getJSON(u);
+  const page = d.query?.pages?.[0];
+  const rev = page?.revisions?.[0];
+  return rev ? { title: page.title, ...rev } : null;
+}
+
+export async function searchWikipedia(q, lang = 'en', limit = 6) {
+  const d = await getJSON(`${wikiApi(lang)}?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=${limit}&srprop=snippet|timestamp&format=json&formatversion=2`);
+  const hits = d.query?.search || [];
+  const revs = await Promise.all(hits.map((h) => lastRevBefore(lang, h.title).catch(() => null)));
+  return hits.map((h, i) => ({ h, rev: revs[i] })).filter((x) => x.rev).map(({ h, rev }) => ({
+    src: 'wikipedia', lang, id: String(rev.revid), title: h.title,
+    snippet: strip(h.snippet), date: rev.timestamp, by: rev.user,
+    origin: `https://${lang}.wikipedia.org/w/index.php?oldid=${rev.revid}`,
+  }));
+}
+
+export async function searchHN(q, limit = 8) {
+  const d = await getJSON(`https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(q)}&tags=(story,comment)&numericFilters=created_at_i%3C${EPOCH}&hitsPerPage=${limit}`);
+  return (d.hits || []).filter((h) => h.created_at_i < EPOCH).map((h) => {
+    const isComment = !!h.comment_text;
+    return {
+      src: 'hackernews', id: String(isComment ? h.story_id : h.objectID), focus: isComment ? String(h.objectID) : null,
+      title: isComment ? `Re: ${h.story_title || 'discussion'}` : h.title,
+      snippet: isComment ? strip(h.comment_text).slice(0, 260) : (h.url ? new URL(h.url).host : strip(h.story_text).slice(0, 260)),
+      date: h.created_at, by: h.author,
+      origin: `https://news.ycombinator.com/item?id=${h.objectID}`,
+    };
+  });
+}
+
+const SE_SITES = ['stackoverflow', 'superuser', 'diy', 'cooking', 'bicycles'];
+export async function searchSE(q, limit = 4, key) {
+  const k = key ? `&key=${key}` : '';
+  const per = await Promise.all(SE_SITES.map((site) =>
+    getJSON(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(q)}&todate=${EPOCH}&site=${site}&pagesize=${limit}&filter=default${k}`)
+      .then((d) => (d.items || []).map((it) => ({ ...it, site })))
+      .catch(() => [])));
+  return per.flat().filter((it) => it.creation_date < EPOCH && it.score >= 0).sort((a, b) => b.score - a.score).slice(0, 8).map((it) => ({
+    src: 'stackexchange', site: it.site, id: String(it.question_id), title: strip(it.title),
+    snippet: `${it.answer_count} answers · score ${it.score} · ${it.site}`,
+    date: new Date(it.creation_date * 1000).toISOString(), by: it.owner?.display_name,
+    origin: it.link,
+  }));
+}
+
+export async function wayback(url) {
+  const clean = String(url).trim().replace(/^https?:\/\//i, '');
+  if (!clean || clean.length > 300) return null;
+  const d = await getJSON(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(clean)}&to=${EPOCH_WAYBACK}&limit=-1&output=json&fl=timestamp,original&filter=statuscode:200`);
+  const row = Array.isArray(d) && d.length > 1 ? d[d.length - 1] : null;
+  if (!row) return null;
+  const [ts, original] = row;
+  return { ts, original, date: `${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}`, archive: `https://web.archive.org/web/${ts}/${original}`, frame: `https://web.archive.org/web/${ts}if_/${original}` };
+}
+
+/* ───────────── readers ───────────── */
+export async function readWikipedia(lang, { rev, title }) {
+  let revid = rev;
+  let meta = null;
+  if (!revid && title) {
+    meta = await lastRevBefore(lang, title);
+    if (!meta) return null;
+    revid = meta.revid;
+  }
+  const d = await getJSON(`${wikiApi(lang)}?action=parse&oldid=${encodeURIComponent(revid)}&prop=text|displaytitle&format=json&formatversion=2&disableeditsection=1&disablelimitreport=1`);
+  if (!d.parse) return null;
+  if (!meta) {
+    const r = await getJSON(`${wikiApi(lang)}?action=query&prop=revisions&revids=${encodeURIComponent(revid)}&rvprop=ids|timestamp|user&format=json&formatversion=2`);
+    const p = r.query?.pages?.[0];
+    meta = { title: p?.title, ...(p?.revisions?.[0] || {}) };
+  }
+  if (!meta.timestamp || Date.parse(meta.timestamp) / 1000 >= EPOCH) return null; // never serve post-epoch revisions
+  const html = sanitize(d.parse.text)
+    .replace(/<div[^>]*class="[^"]*(navbox|metadata|mw-empty-elt|reflist-lower-alpha|sistersitebox)[^"]*"[\s\S]*?<\/div>/gi, '')
+    .replace(/src="\/\//g, 'src="https://').replace(/srcset="[^"]*"/g, '');
+  return {
+    src: 'wikipedia', lang, title: meta.title || d.parse.title, html,
+    proof: [['source', `${lang}.wikipedia.org`], ['revision', String(revid)], ['saved', meta.timestamp], ['last editor', meta.user || '—'], ['epoch check', 'saved before 2022-11-30 ✓']],
+    origin: `https://${lang}.wikipedia.org/w/index.php?oldid=${revid}`,
+  };
+}
+
+export async function readHN(id) {
+  const item = await getJSON(`https://hn.algolia.com/api/v1/items/${encodeURIComponent(id)}`);
+  if (!item || item.created_at_i >= EPOCH) return null;
+  let count = 0;
+  const render = (c, depth) => {
+    if (!c || c.created_at_i >= EPOCH || !c.text || count > 160) return '';
+    count++;
+    const kids = depth < 5 ? (c.children || []).map((k) => render(k, depth + 1)).join('') : '';
+    return `<div class="cm" id="c${c.id}"><div class="cmh">${esc(c.author || '[deleted]')} · ${esc(c.created_at.slice(0, 10))}</div>${sanitize(c.text)}${kids}</div>`;
+  };
+  const head = (item.url ? `<p class="lnk">link: <a href="${esc(item.url)}" data-old="1">${esc(item.url)}</a></p>` : '') + (item.text ? sanitize(item.text) : '');
+  const comments = (item.children || []).map((c) => render(c, 0)).join('');
+  return {
+    src: 'hackernews', title: item.title || 'Discussion', html: head + `<h3>${count} comments, all written before 2022-11-30</h3>` + comments,
+    proof: [['source', 'news.ycombinator.com'], ['posted', item.created_at], ['author', item.author], ['comments shown', String(count)], ['epoch check', 'every comment before 2022-11-30 ✓']],
+    origin: `https://news.ycombinator.com/item?id=${item.id}`,
+  };
+}
+
+export async function readSE(site, id, key) {
+  const k = key ? `&key=${key}` : '';
+  const s = SE_SITES.includes(site) ? site : 'stackoverflow';
+  const [q, a] = await Promise.all([
+    getJSON(`https://api.stackexchange.com/2.3/questions/${encodeURIComponent(id)}?site=${s}&filter=withbody${k}`),
+    getJSON(`https://api.stackexchange.com/2.3/questions/${encodeURIComponent(id)}/answers?site=${s}&filter=withbody&sort=votes&pagesize=10${k}`),
+  ]);
+  const item = q.items?.[0];
+  if (!item || item.creation_date >= EPOCH) return null;
+  const answers = (a.items || []).filter((x) => x.creation_date < EPOCH);
+  const d = (t) => new Date(t * 1000).toISOString().slice(0, 10);
+  const html = sanitize(item.body) + `<h3>${answers.length} answers written before 2022-11-30</h3>` +
+    answers.map((x) => `<div class="cm"><div class="cmh">${esc(x.owner?.display_name || 'user')} · ${d(x.creation_date)} · score ${x.score}${x.is_accepted ? ' · accepted' : ''}${x.last_edit_date && x.last_edit_date >= EPOCH ? ' · edited later by a person' : ''}</div>${sanitize(x.body)}</div>`).join('');
+  return {
+    src: 'stackexchange', title: strip(item.title), html,
+    proof: [['source', `${s}.stackexchange`], ['asked', d(item.creation_date)], ['author', item.owner?.display_name || '—'], ['answers shown', String(answers.length)], ['epoch check', 'question and answers before 2022-11-30 ✓']],
+    origin: item.link,
+  };
+}
+
+/* ───────────── posts written here (Cloudflare KV, binding POSTS) ───────────── */
+const SLOP = ['delve', 'tapestry', 'testament to', 'fast-paced', 'ever-evolving', 'navigate the complexities', 'it is important to note',
+  'in conclusion', 'furthermore', 'moreover', 'unlock the potential', 'seamlessly', 'leverage', 'holistic', 'game-changer', 'in the realm of',
+  'plays a crucial role', 'multifaceted'];
+/** Server-side Sieve: recompute the Proof-of-Process score from the raw event log (port of packages/provenance + sieve). */
+export function sieve(text, events) {
+  const reasons = [];
+  if (!Array.isArray(events) || events.length > 50000) return { decision: 'reject', score: 0, reasons: ['no proof-of-process record'] };
+  let ty = 0, pa = 0, de = 0, prev; const iv = [];
+  for (const e of events) {
+    const n = Math.max(0, Math.min(1e6, Number(e.n) || 0)), t = Number(e.t) || 0;
+    if (e.k === 'i') ty += n; else if (e.k === 'p') pa += n; else if (e.k === 'd') de += n;
+    if (e.k !== 'p') { if (prev !== undefined) iv.push(t - prev); prev = t; }
+  }
+  const sh = iv.filter((x) => x < 2000 && x >= 0), act = sh.reduce((a, b) => a + b, 0) / 6e4;
+  const f = { paste: Math.min(1, pa / Math.max(1, ty + pa - de)), rev: ty ? de / ty : 0, cv: cv(sh), pause: iv.length ? iv.filter((x) => x >= 2000).length / iv.length : 0, cpm: act > 0 ? ty / act : 0 };
+  let s = 0.3 * (1 - Math.min(1, f.paste / 0.3)); if (f.paste > 0.3) reasons.push(`${Math.round(f.paste * 100)}% of the text was pasted`);
+  s += 0.2 * Math.min(1, f.rev / 0.08); if (f.rev < 0.02) reasons.push('almost no corrections, like copying');
+  s += 0.2 * Math.min(1, f.cv >= 0.35 && f.cv <= 2.5 ? 1 : f.cv / 0.35); if (f.cv < 0.2) reasons.push('typing rhythm is machine-regular');
+  s += 0.15 * Math.min(1, f.pause / 0.02);
+  s += 0.15 * (f.cpm > 0 && f.cpm < 450 ? 1 : 0); if (f.cpm >= 450) reasons.push('faster than a person types');
+  if (Math.abs(ty + pa - de - text.length) > Math.max(20, text.length * 0.1)) { reasons.push('the edit record does not match the text'); s = Math.min(s, 0.3); }
+  const low = text.toLowerCase();
+  if (/as an ai( language)? model|as a large language model/.test(low)) return { decision: 'reject', score: 0, reasons: ['the text says it was written by an AI'] };
+  const words = (low.match(/[a-zа-яё']+/g) || []).length || 1;
+  const slop = SLOP.reduce((a, w) => a + low.split(w).length - 1, 0) / words * 1000;
+  const score = Math.round(s * 1000) / 1000;
+  if (score < 0.45) return { decision: 'reject', score, reasons };
+  if (score < 0.72 || slop > 40) return { decision: 'quarantine', score, reasons: slop > 40 ? [...reasons, 'reads like generic machine prose'] : reasons };
+  return { decision: 'admit', score, reasons };
+}
