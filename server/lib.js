@@ -189,8 +189,11 @@ export async function wayback(url, year, prefix = false) {
   if (!clean || clean.length > 300) return null;
   const y = Number(year);
   const to = y >= 1996 && y < 2022 ? `${y}1231235959` : EPOCH_WAYBACK;
-  const d = await getJSON(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(clean)}&to=${to}&limit=-1&output=json&fl=timestamp,original&filter=statuscode:200${prefix ? '&matchType=prefix' : ''}`);
-  const row = Array.isArray(d) && d.length > 1 ? d[d.length - 1] : null;
+  const d = await getJSON(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(clean)}&to=${to}&limit=-40&output=json&fl=timestamp,original,length&filter=statuscode:200&filter=mimetype:text/html${prefix ? '&matchType=prefix' : ''}`);
+  const rows = Array.isArray(d) ? d.slice(1) : [];
+  // Prefer the most recent *substantial* capture: parked pages, "come back later" stubs and redirects are tiny.
+  const real = rows.filter((r) => Number(r[2]) >= 2500);
+  const row = real.length ? real[real.length - 1] : rows[rows.length - 1] || null;
   if (!row) return null;
   const [ts, original] = row;
   return { ts, original, date: `${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}`, archive: `https://web.archive.org/web/${ts}/${original}`, frame: `https://web.archive.org/web/${ts}if_/${original}` };
@@ -204,7 +207,7 @@ export async function summaryWikipedia(revid) {
   const p = r.query?.pages?.[0]; const rev = p?.revisions?.[0];
   if (!rev || Date.parse(rev.timestamp) / 1000 >= EPOCH) return null;
   const html = d.parse.text;
-  const paras = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => strip(m[1].replace(/<sup[\s\S]*?<\/sup>/g, ''))).filter((t) => t.length > 60);
+  const paras = [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => strip(m[1].replace(/<sup[\s\S]*?<\/sup>/g, '').replace(/<span[^>]*class="[^"]*(IPA|nowrap|rt-commentedText)[^"]*"[\s\S]*?<\/span>/g, '')).replace(/Template:\S+/g, '').replace(/\(\s*[;,]?\s*\)/g, '').replace(/\s+([,;.])/g, '$1')).filter((t) => t.length > 60);
   const img = html.match(/<img[^>]+src="([^"]+)"[^>]*width="(\d+)"/);
   return {
     title: p.title, extract: (paras[0] || '').slice(0, 600), image: img && +img[2] >= 80 ? (img[1].startsWith('//') ? 'https:' + img[1] : img[1]) : null,
