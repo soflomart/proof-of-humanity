@@ -394,7 +394,7 @@ async function search(p){
   else res.push(...web,...wk,...hn,...se);
   const ms=Math.round(performance.now()-t);
   let html=`<p class="stat">${res.length} results · ${ms} ms · everything below was written by people before 30 Nov 2022${r.d.unavailable?.length?' · unavailable now: '+r.d.unavailable.join(', '):''}</p>`;
-  html+=res.map(h=>`<div class="r"><div class="crumb"><span class="src">${SRCN[h.src]}</span><span>${crumb(h)}</span><span>${fmt(h.date)}</span></div><h3><a href="${link(h)}">${hl(h.title,q)}</a></h3><p>${h.src==='web'?(h.snippet&&h.snippet.toLowerCase()!==h.title.toLowerCase()?hl(h.snippet,q)+' · ':'')+`opens as it was in ${h.last}`:hl(h.snippet||'',q)}</p></div>`).join('');
+  html+=res.map(h=>`<div class="r"><div class="crumb"><span class="src">${SRCN[h.src]}</span><span>${crumb(h)}</span><span>${fmt(h.date)}</span></div><h3><a href="${link(h)}">${hl(h.title,q)}</a></h3><p>${h.src==='web'?(h.snippet&&!h.title.toLowerCase().includes(h.snippet.toLowerCase())?hl(h.snippet,q)+' — ':'')+'opens the whole site from its last real capture before the cut-off':hl(h.snippet||'',q)}</p></div>`).join('');
   if(!res.length){
     const ai=/\b(chatgpt|gpt-?[345]|llm|midjourney|stable diffusion|dall-?e|sora|claude|gemini|copilot|prompt engineering)\b/i.test(q);
     html+=ai?`<div class="empty"><b>That belongs to the synthetic era.</b>Nobody had written about it before 30 November 2022, and no machine is allowed to write here.</div>`
