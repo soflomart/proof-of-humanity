@@ -6,7 +6,7 @@ export async function onRequestGet({ request, waitUntil }) {
   const sp = new URL(request.url).searchParams;
   const p = Object.fromEntries(sp);
   const cache = caches.default;
-  const key = new Request('https://cache.web4/v2/open?' + sp.toString());
+  const key = new Request('https://cache.web4/v3/open?' + sp.toString());
   const hit = await cache.match(key);
   if (hit) return hit;
   try {

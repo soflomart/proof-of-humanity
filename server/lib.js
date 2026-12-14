@@ -189,7 +189,7 @@ export async function wayback(url, year, prefix = false) {
   if (!clean || clean.length > 300) return null;
   const y = Number(year);
   const to = y >= 1996 && y < 2022 ? `${y}1231235959` : EPOCH_WAYBACK;
-  const d = await getJSON(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(clean)}&to=${to}&limit=-40&output=json&fl=timestamp,original,length&filter=statuscode:200&filter=mimetype:text/html${prefix ? '&matchType=prefix' : ''}`);
+  const d = await getJSON(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(clean)}&to=${to}&limit=-60&collapse=digest&output=json&fl=timestamp,original,length&filter=statuscode:200&filter=mimetype:text/html${prefix ? '&matchType=prefix' : ''}`);
   const rows = Array.isArray(d) ? d.slice(1) : [];
   // Prefer the most recent *substantial* capture: parked pages, "come back later" stubs and redirects are tiny.
   const real = rows.filter((r) => Number(r[2]) >= 2500);
