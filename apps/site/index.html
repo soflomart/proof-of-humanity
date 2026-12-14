@@ -254,13 +254,13 @@ let S=store.get('w4-s'); if(!S||!S.session||Date.now()-S.at>12*3600e3) S=null;
 
 /* ── session / gate ── */
 function paintMe(){ const m=$('#me'); m.classList.toggle('ok',!!S); m.querySelector('span').textContent=S?'verified human · '+S.who:'not verified'; }
-let pending=null;
-function needHuman(){ return S?Promise.resolve():new Promise(res=>{pending=res;openGate()}); }
+let pending=null, gateP=null;
+function needHuman(){ if(S) return Promise.resolve(); if(!gateP){ gateP=new Promise(res=>{pending=res}); openGate(); } return gateP; }
 const pad=$('#pad'), taps=[], pos=[];
 const resetPad=()=>{taps.length=0;pos.length=0;$('#taps').innerHTML=Array.from({length:8},()=>'<span class="e"></span>').join('');$('#gmsg').textContent='0 of 8 · click, tap or press space'};
 function openGate(){ resetPad(); $('#gate').classList.remove('hide'); setTimeout(()=>pad.focus(),30); }
 function closeGate(){ $('#gate').classList.add('hide'); }
-$('#gx').onclick=()=>{closeGate(); if(!S&&pending){pending=null; if(location.hash.startsWith('#/search')||location.hash.startsWith('#/read')||location.hash.startsWith('#/feed')) location.hash='#/'; }};
+$('#gx').onclick=()=>{closeGate(); if(!S&&pending){pending=null; gateP=null; if(location.hash.startsWith('#/search')||location.hash.startsWith('#/read')||location.hash.startsWith('#/feed')) location.hash='#/'; }};
 $('#me').onclick=()=>{ if(!S) openGate(); };
 function tap(e){
   if(taps.length>=8) return;
@@ -279,7 +279,7 @@ async function judge(iv){
   if(r.status!==201){ $('#gmsg').innerHTML=`variance ${(d.cv??cv(iv)).toFixed(2)} · ${esc(d.message||'not human enough')}<br><button class="btn ghost" id="again" style="margin-top:10px">Try again</button>`; $('#again').onclick=()=>{resetPad();pad.focus()}; return; }
   S={session:d.session,who:d.pseudonym,at:Date.now()}; store.set('w4-s',S); paintMe();
   $('#gmsg').innerHTML=`variance ${d.cv.toFixed(2)} · verified. Welcome, ${esc(d.pseudonym)}.`;
-  setTimeout(()=>{closeGate(); const p=pending; pending=null; p&&p();},700);
+  setTimeout(()=>{closeGate(); const p=pending; pending=null; gateP=null; p&&p();},700);
 }
 pad.addEventListener('pointerdown',tap);
 pad.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tap()}});
@@ -355,7 +355,6 @@ function home(){
   <section class="band"><div class="wrap">
     <h2>How machines are kept out.</h2>
     <p>Web4 doesn't try to detect generated content everywhere. It builds one place where it can't get in.</p>
-    <div class="diagram"><img src="/assets/architecture.svg" alt="Web4 architecture: humans pass the passport and agent shield; AI agents are refused; writes go through proof-of-process and the sieve" loading="lazy"></div>
     <div class="steps">
       <div><b>1 · Edge</b><p>AI crawlers, agents and scripts get a 403 before the page loads.</p></div>
       <div><b>2 · Person</b><p>A short rhythm check issues a random pseudonym for 12 hours. No account, no biometrics.</p></div>
